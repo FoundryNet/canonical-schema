@@ -1,0 +1,30 @@
+{
+  "id": "common_server",
+  "standard": "common_server",
+  "vertical": "data_center",
+  "oems": [
+    "*"
+  ],
+  "mapping_count": 18,
+  "mappings": {
+    "ambient_temp_c": "ambient_temperature_c",
+    "chassis_temp_c": "chassis_temperature_c",
+    "cpu_temp_c": "cpu_temperature_c",
+    "cpu_util_pct": "cpu_utilization_pct",
+    "cputemp": "cpu_temperature_c",
+    "cpuutil": "cpu_utilization_pct",
+    "disk_io_read": "disk_read_iops",
+    "disk_io_write": "disk_write_iops",
+    "exhaust_temp_c": "exhaust_temp_c",
+    "inlet_temp_c": "inlet_temperature_c",
+    "mem_util_pct": "memory_utilization_pct",
+    "memutil": "memory_utilization_pct",
+    "nic_in_bytes": "network_rx_bytes",
+    "nic_out_bytes": "network_tx_bytes",
+    "power_draw_w": "power_draw_watts",
+    "psu_input_v": "psu_input_voltage",
+    "psu_watts": "power_draw_watts",
+    "pue": "power_usage_effectiveness"
+  },
+  "units": {}
+}

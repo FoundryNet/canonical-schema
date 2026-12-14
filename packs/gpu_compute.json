@@ -1,0 +1,30 @@
+{
+  "id": "gpu_compute",
+  "standard": "gpu_compute",
+  "vertical": "data_center",
+  "oems": [
+    "*"
+  ],
+  "mapping_count": 18,
+  "mappings": {
+    "compute_throughput_tflops": "compute_throughput",
+    "ecc_errors": "error_count",
+    "fan_speed_rpm": "fan_speed_rpm",
+    "gpu_fan_rpm": "fan_speed_rpm",
+    "gpu_power_w": "power_consumption_kw",
+    "gpu_power_watts": "power_consumption_kw",
+    "gpu_temp": "temperature_c",
+    "gpu_temp_c": "temperature_c",
+    "gpu_temperature": "temperature_c",
+    "gpu_utilization_pct": "gpu_utilization_pct",
+    "memory_bandwidth_gbps": "memory_bandwidth",
+    "memory_utilization_pct": "memory_utilization_pct",
+    "pcie_errors": "error_count",
+    "pcie_replay_errors": "error_count",
+    "power_consumption_w": "power_consumption_kw",
+    "sm_clock_mhz": "gpu_clock_mhz",
+    "vram_used_gb": "memory_used_gb",
+    "xid_errors": "error_count"
+  },
+  "units": {}
+}

@@ -1,0 +1,41 @@
+{
+  "id": "chemical_process",
+  "standard": "chemical_process",
+  "vertical": "chemical",
+  "oems": [
+    "chemical",
+    "chem"
+  ],
+  "mapping_count": 28,
+  "mappings": {
+    "column_bottom_temp": "column_bottom_temperature_c",
+    "column_pressure": "column_pressure_bar",
+    "column_top_temp": "column_top_temperature_c",
+    "compression_ratio": "compression_ratio",
+    "compressor_discharge_pressure": "compressor_discharge_pressure_bar",
+    "compressor_suction_pressure": "compressor_suction_pressure_bar",
+    "condenser_duty": "condenser_duty_kw",
+    "fouling_factor": "fouling_factor",
+    "inlet_temp_cold": "hx_inlet_cold_c",
+    "inlet_temp_hot": "hx_inlet_hot_c",
+    "interstage_pressure": "interstage_pressure_bar",
+    "npsh_available": "npsh_available_m",
+    "npsh_required": "npsh_required_m",
+    "outlet_temp_cold": "hx_outlet_cold_c",
+    "outlet_temp_hot": "hx_outlet_hot_c",
+    "polytropic_efficiency": "polytropic_efficiency_pct",
+    "pump_efficiency": "pump_efficiency_pct",
+    "pump_flow": "pump_flow_lpm",
+    "pump_head": "pump_head_m",
+    "pump_speed": "pump_speed_rpm",
+    "reactor_level": "reactor_level_pct",
+    "reactor_pressure": "reactor_pressure_bar",
+    "reactor_temperature": "reactor_temperature_c",
+    "reboiler_duty": "reboiler_duty_kw",
+    "reflux_ratio": "reflux_ratio",
+    "seal_pressure": "seal_pressure_bar",
+    "stirrer_power": "stirrer_power_kw",
+    "stirrer_speed": "stirrer_speed_rpm"
+  },
+  "units": {}
+}

@@ -1,0 +1,27 @@
+{
+  "id": "j1939_hitachi_mining",
+  "standard": "j1939_hitachi_mining",
+  "vertical": "mining",
+  "oems": [
+    "hitachi",
+    "hit",
+    "mining"
+  ],
+  "mapping_count": 13,
+  "mappings": {
+    "brk_temp": "brake_temperature_c",
+    "cool_temp": "engine_coolant_temp_c",
+    "eng_spd": "engine_speed_rpm",
+    "eng_speed": "engine_speed_rpm",
+    "fuel_rate": "fuel_rate_lph",
+    "gnd_spd": "vehicle_speed_km_h",
+    "hyd_press": "hydraulic_pressure_bar",
+    "hyd_temp": "hydraulic_temp_c",
+    "oil_press": "oil_pressure_psi",
+    "payload_kg": "payload_kg",
+    "run_hrs": "operating_hours",
+    "trans_press": "transmission_pressure_psi",
+    "trans_temp": "transmission_temp_c"
+  },
+  "units": {}
+}

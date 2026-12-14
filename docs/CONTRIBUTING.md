@@ -41,12 +41,13 @@ Open an issue with:
   and a unit suffix where there is a unit, such as `_c`, `_pct`, `_rpm`, `_bar`,
   or `_mm_s`.
 - The physical quantity and unit.
-- The vertical: `cnc`, `robotics`, `additive`, `vehicle`, `amr`, `universal`, or
+- The vertical: `cnc`, `robotics`, `additive`, `vehicle`, `amr`, `universal`,
+  `energy`, `fleet`, `geothermal`, `logistics`, `data_center`, `water`, or
   `process`.
 - At least one real vendor tag that maps to it, and the equipment it came from.
 
 Fields with no real tag behind them will not be added. That rule is why the
-existing 694 can be trusted.
+366 corpus fields can be trusted.
 
 ## Correcting a mapping
 

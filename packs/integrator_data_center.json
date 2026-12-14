@@ -1,0 +1,24 @@
+{
+  "id": "integrator_data_center",
+  "standard": "integrator_data_center",
+  "vertical": "data_center",
+  "oems": [
+    "*"
+  ],
+  "source": "Integrator tag-naming conventions (Ignition/SCADA), observed",
+  "mapping_count": 7,
+  "mappings": {
+    "cooling_load": "cooling_load_kw",
+    "cooling_load_kw": "cooling_load_kw",
+    "it_load": "it_load_kw",
+    "it_load_kw": "it_load_kw",
+    "it_power_kw": "it_load_kw",
+    "pue_ratio": "power_usage_effectiveness",
+    "total_it_load": "it_load_kw"
+  },
+  "units": {
+    "cooling_load": "kW",
+    "it_load": "kW",
+    "total_it_load": "kW"
+  }
+}

@@ -3,7 +3,7 @@
   "description": "Process manufacturing for pharma, food and beverage, and chemical. Vessels, reactors, CIP, packaging.",
   "field_count": 74,
   "status": "declared",
-  "note": "These canonical names are accepted by the reference implementation but have no vendor tag mappings in the corpus yet, so they are not counted in fields.json. Contributions of real vendor tags are especially welcome here.",
+  "note": "These canonical names are declared but have no vendor tag mappings in the corpus yet. They are counted in fields.json as `provenance: vocabulary`. Contributions of real vendor tags are welcome.",
   "fields": [
     "agitator_speed_rpm",
     "agitator_torque_nm",
@@ -11,7 +11,7 @@
     "belt_speed_mpm",
     "cap_torque_nm",
     "chamber_pressure_mbar",
-    "cip_conductivity_ms",
+    "cip_conductivity_ms_cm",
     "cip_flow_lpm",
     "cip_pressure_bar",
     "cip_temperature_c",

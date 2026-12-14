@@ -1,0 +1,14 @@
+{
+  "vertical": "data_center",
+  "description": "Data center infrastructure. Compute, cooling and power distribution.",
+  "field_count": 7,
+  "fields": [
+    "cdu_flow_rate_lpm",
+    "cdu_liquid_temperature_c",
+    "cdu_return_temp_c",
+    "cdu_supply_temp_c",
+    "cooling_load_kw",
+    "it_load_kw",
+    "ups_load_pct"
+  ]
+}

@@ -1,11 +1,12 @@
 # Field Reference
 
-All 694 canonical fields.
+All 1,043 canonical fields.
 
-The per-field entries below cover the **366 corpus-attributed fields** — the
-ones with real vendor tags behind them. The remaining **328 vocabulary fields**
-are listed at the end: the kernel emits them, but no vendor tags map onto them
-yet, so there is nothing to document per field beyond a name and a unit.
+The per-field entries below cover the **366 corpus-attributed fields**: the
+ones with real vendor tags behind them. The remaining **677 vocabulary fields**
+are listed at the end. They are declared names with a unit contract, but no vendor
+tags from the corpus map onto them yet, so there is nothing to document per field
+beyond a name and a unit. Their full contracts are in `schema/fields.json`.
 
 Each entry gives the field's type and unit with their provenance, a generated
 description, how many corpus mappings resolve to it, which OEM families
@@ -19,7 +20,7 @@ Values for `type_source` and `unit_source`:
 | `inferred_from_unit` | Numeric because the field carries a physical unit |
 | `inferred_from_name` | Type implied by a name suffix such as `_count` or `_state` |
 | `unspecified` | No basis to state a type, so the field is left blank |
-| `declared` | Unit stated explicitly in a vertical pack |
+| `declared` | Type or unit stated explicitly in the field registry or a vertical pack |
 | `derived` | Unit taken from the field-name suffix |
 
 ---
@@ -65,7 +66,7 @@ Position of a machine axis.
 | | |
 |---|---|
 | Type | `float` (observed) |
-| Unit | _none recorded_ (none) |
+| Unit | `mm` (declared) |
 | Vertical | `cnc` |
 | Example | `125.432` |
 | Mappings | 232 (232 confirmed) |
@@ -80,7 +81,7 @@ Temperature of a machine axis, in degC.
 | | |
 |---|---|
 | Type | `float` (observed) |
-| Unit | `degC` (derived) |
+| Unit | `C` (declared) |
 | Vertical | `cnc` |
 | Example | `42.5` |
 | Mappings | 222 (222 confirmed) |
@@ -110,7 +111,7 @@ Reported value for feed rate.
 | | |
 |---|---|
 | Type | `float` (observed) |
-| Unit | _none recorded_ (none) |
+| Unit | `mm/min` (declared) |
 | Vertical | `cnc` |
 | Example | `500.0` |
 | Mappings | 215 (215 confirmed) |
@@ -125,7 +126,7 @@ Position of a machine axis.
 | | |
 |---|---|
 | Type | `float` (observed) |
-| Unit | _none recorded_ (none) |
+| Unit | `mm` (declared) |
 | Vertical | `cnc` |
 | Example | `80.221` |
 | Mappings | 211 (211 confirmed) |
@@ -140,7 +141,7 @@ Temperature of the coolant circuit.
 | | |
 |---|---|
 | Type | `float` (observed) |
-| Unit | _none recorded_ (none) |
+| Unit | `C` (declared) |
 | Vertical | `cnc` |
 | Example | `22.5` |
 | Mappings | 209 (171 confirmed) |
@@ -155,7 +156,7 @@ Position of a machine axis.
 | | |
 |---|---|
 | Type | `float` (observed) |
-| Unit | _none recorded_ (none) |
+| Unit | `mm` (declared) |
 | Vertical | `cnc` |
 | Example | `-200.1` |
 | Mappings | 203 (203 confirmed) |
@@ -165,7 +166,7 @@ Mapped from: `ZPOS`, `ZachseIstposition (in)`, `cur_z_position`, `actPosZ (in)`,
 
 ### `tool_id`
 
-Identifier of the active tool.
+Number of the tool currently in the spindle (the active T number / tool pocket), e.g. Haas Tool_num, FANUC #4120 (modal T), MTConnect tool number. An identifier, not a quantity. Not a serialized tool-asset ID (a specific physical tool tracked across machines). Survivor of the retired names tool_number and active_tool_id.
 
 | | |
 |---|---|
@@ -185,7 +186,7 @@ Flow rate through the coolant circuit.
 | | |
 |---|---|
 | Type | `float` (observed) |
-| Unit | _none recorded_ (none) |
+| Unit | `L/min` (declared) |
 | Vertical | `cnc` |
 | Example | `5.2` |
 | Mappings | 153 (153 confirmed) |
@@ -200,7 +201,7 @@ Speed of the spindle.
 | | |
 |---|---|
 | Type | _unspecified_ (unspecified) |
-| Unit | _none recorded_ (none) |
+| Unit | `rpm` (declared) |
 | Vertical | `cnc` |
 | Example | _none observed_ |
 | Mappings | 62 (9 confirmed) |
@@ -215,7 +216,7 @@ Reported value for feed rate actual.
 | | |
 |---|---|
 | Type | _unspecified_ (unspecified) |
-| Unit | _none recorded_ (none) |
+| Unit | `mm/min` (declared) |
 | Vertical | `cnc` |
 | Example | _none observed_ |
 | Mappings | 61 (28 confirmed) |
@@ -275,7 +276,7 @@ Position of a machine axis.
 | | |
 |---|---|
 | Type | _unspecified_ (unspecified) |
-| Unit | _none recorded_ (none) |
+| Unit | `mm` (declared) |
 | Vertical | `cnc` |
 | Example | _none observed_ |
 | Mappings | 53 (12 confirmed) |
@@ -290,7 +291,7 @@ Position of a machine axis.
 | | |
 |---|---|
 | Type | _unspecified_ (unspecified) |
-| Unit | _none recorded_ (none) |
+| Unit | `mm` (declared) |
 | Vertical | `cnc` |
 | Example | _none observed_ |
 | Mappings | 52 (12 confirmed) |
@@ -305,7 +306,7 @@ Position of a machine axis.
 | | |
 |---|---|
 | Type | _unspecified_ (unspecified) |
-| Unit | _none recorded_ (none) |
+| Unit | `mm` (declared) |
 | Vertical | `cnc` |
 | Example | _none observed_ |
 | Mappings | 52 (12 confirmed) |
@@ -320,7 +321,7 @@ Position of a machine axis.
 | | |
 |---|---|
 | Type | _unspecified_ (unspecified) |
-| Unit | _none recorded_ (none) |
+| Unit | `mm` (declared) |
 | Vertical | `cnc` |
 | Example | _none observed_ |
 | Mappings | 49 (7 confirmed) |
@@ -335,7 +336,7 @@ Reported value for feed rate commanded.
 | | |
 |---|---|
 | Type | _unspecified_ (unspecified) |
-| Unit | _none recorded_ (none) |
+| Unit | `mm/min` (declared) |
 | Vertical | `cnc` |
 | Example | _none observed_ |
 | Mappings | 49 (7 confirmed) |
@@ -410,7 +411,7 @@ Position of a machine axis.
 | | |
 |---|---|
 | Type | _unspecified_ (unspecified) |
-| Unit | _none recorded_ (none) |
+| Unit | `mm` (declared) |
 | Vertical | `cnc` |
 | Example | _none observed_ |
 | Mappings | 37 (7 confirmed) |
@@ -425,7 +426,7 @@ Position of a machine axis.
 | | |
 |---|---|
 | Type | _unspecified_ (unspecified) |
-| Unit | _none recorded_ (none) |
+| Unit | `mm` (declared) |
 | Vertical | `cnc` |
 | Example | _none observed_ |
 | Mappings | 37 (7 confirmed) |
@@ -440,7 +441,7 @@ Pressure in the coolant circuit.
 | | |
 |---|---|
 | Type | _unspecified_ (unspecified) |
-| Unit | _none recorded_ (none) |
+| Unit | `bar` (declared) |
 | Vertical | `cnc` |
 | Example | _none observed_ |
 | Mappings | 37 (10 confirmed) |
@@ -455,7 +456,7 @@ Reported value for tool life used.
 | | |
 |---|---|
 | Type | _unspecified_ (unspecified) |
-| Unit | _none recorded_ (none) |
+| Unit | `%` (declared) |
 | Vertical | `cnc` |
 | Example | _none observed_ |
 | Mappings | 37 (2 confirmed) |
@@ -470,7 +471,7 @@ Fill level of the coolant circuit.
 | | |
 |---|---|
 | Type | _unspecified_ (unspecified) |
-| Unit | _none recorded_ (none) |
+| Unit | `%` (declared) |
 | Vertical | `cnc` |
 | Example | _none observed_ |
 | Mappings | 34 (6 confirmed) |
@@ -485,7 +486,7 @@ Temperature of a machine axis.
 | | |
 |---|---|
 | Type | _unspecified_ (unspecified) |
-| Unit | _none recorded_ (none) |
+| Unit | `C` (declared) |
 | Vertical | `cnc` |
 | Example | _none observed_ |
 | Mappings | 31 (1 confirmed) |
@@ -500,7 +501,7 @@ Temperature of a machine axis.
 | | |
 |---|---|
 | Type | _unspecified_ (unspecified) |
-| Unit | _none recorded_ (none) |
+| Unit | `C` (declared) |
 | Vertical | `cnc` |
 | Example | _none observed_ |
 | Mappings | 31 (1 confirmed) |
@@ -515,7 +516,7 @@ Temperature of a machine axis.
 | | |
 |---|---|
 | Type | _unspecified_ (unspecified) |
-| Unit | _none recorded_ (none) |
+| Unit | `C` (declared) |
 | Vertical | `cnc` |
 | Example | _none observed_ |
 | Mappings | 31 (1 confirmed) |
@@ -575,7 +576,7 @@ Reported value for feedrate.
 | | |
 |---|---|
 | Type | _unspecified_ (unspecified) |
-| Unit | _none recorded_ (none) |
+| Unit | `mm/min` (declared) |
 | Vertical | `cnc` |
 | Example | _none observed_ |
 | Mappings | 9 (9 confirmed) |
@@ -589,7 +590,7 @@ Reported state of the machine.
 
 | | |
 |---|---|
-| Type | `string` (inferred_from_name) |
+| Type | `enum` (declared) |
 | Unit | _none recorded_ (none) |
 | Vertical | `cnc` |
 | Example | _none observed_ |
@@ -860,7 +861,7 @@ Pressure in the machine.
 | | |
 |---|---|
 | Type | _unspecified_ (unspecified) |
-| Unit | _none recorded_ (none) |
+| Unit | `bar` (declared) |
 | Vertical | `cnc` |
 | Example | _none observed_ |
 | Mappings | 7 (7 confirmed) |
@@ -920,7 +921,7 @@ Load on the machine.
 | | |
 |---|---|
 | Type | _unspecified_ (unspecified) |
-| Unit | _none recorded_ (none) |
+| Unit | `%` (declared) |
 | Vertical | `cnc` |
 | Example | _none observed_ |
 | Mappings | 6 (6 confirmed) |
@@ -935,7 +936,7 @@ Pressure in the coolant circuit.
 | | |
 |---|---|
 | Type | _unspecified_ (unspecified) |
-| Unit | _none recorded_ (none) |
+| Unit | `bar` (declared) |
 | Vertical | `cnc` |
 | Example | _none observed_ |
 | Mappings | 6 (6 confirmed) |
@@ -1100,7 +1101,7 @@ Velocity of the spindle.
 | | |
 |---|---|
 | Type | _unspecified_ (unspecified) |
-| Unit | _none recorded_ (none) |
+| Unit | `rpm` (declared) |
 | Vertical | `cnc` |
 | Example | _none observed_ |
 | Mappings | 4 (4 confirmed) |
@@ -1258,6 +1259,8 @@ Reported value for z following error.
 
 Mapped from: `FollowingError_Z`
 
+---
+
 ## Robotics (`robotics`)
 
 53 fields.
@@ -1269,7 +1272,7 @@ Speed of the robot tool centre point.
 | | |
 |---|---|
 | Type | `float` (observed) |
-| Unit | _none recorded_ (none) |
+| Unit | `mm/s` (declared) |
 | Vertical | `robotics` |
 | Example | `250.0` |
 | Mappings | 152 (152 confirmed) |
@@ -1284,7 +1287,7 @@ Position of a robot joint.
 | | |
 |---|---|
 | Type | _unspecified_ (unspecified) |
-| Unit | _none recorded_ (none) |
+| Unit | `deg` (declared) |
 | Vertical | `robotics` |
 | Example | _none observed_ |
 | Mappings | 33 (33 confirmed) |
@@ -1314,7 +1317,7 @@ Reported value for effort.
 | | |
 |---|---|
 | Type | _unspecified_ (unspecified) |
-| Unit | _none recorded_ (none) |
+| Unit | `Nm` (declared) |
 | Vertical | `robotics` |
 | Example | _none observed_ |
 | Mappings | 18 (18 confirmed) |
@@ -1329,7 +1332,7 @@ Temperature of a robot joint.
 | | |
 |---|---|
 | Type | _unspecified_ (unspecified) |
-| Unit | _none recorded_ (none) |
+| Unit | `C` (declared) |
 | Vertical | `robotics` |
 | Example | _none observed_ |
 | Mappings | 18 (18 confirmed) |
@@ -1344,7 +1347,7 @@ Speed of the robot tool centre point.
 | | |
 |---|---|
 | Type | _unspecified_ (unspecified) |
-| Unit | _none recorded_ (none) |
+| Unit | `mm/s` (declared) |
 | Vertical | `robotics` |
 | Example | _none observed_ |
 | Mappings | 15 (15 confirmed) |
@@ -1374,7 +1377,7 @@ Electrical current drawn by a robot joint.
 | | |
 |---|---|
 | Type | _unspecified_ (unspecified) |
-| Unit | _none recorded_ (none) |
+| Unit | `A` (declared) |
 | Vertical | `robotics` |
 | Example | _none observed_ |
 | Mappings | 12 (12 confirmed) |
@@ -1388,7 +1391,7 @@ Reported value for mode.
 
 | | |
 |---|---|
-| Type | _unspecified_ (unspecified) |
+| Type | `enum` (unspecified) |
 | Unit | _none recorded_ (none) |
 | Vertical | `robotics` |
 | Example | _none observed_ |
@@ -1404,7 +1407,7 @@ Velocity of a robot joint.
 | | |
 |---|---|
 | Type | _unspecified_ (unspecified) |
-| Unit | _none recorded_ (none) |
+| Unit | `rad/s` (declared) |
 | Vertical | `robotics` |
 | Example | _none observed_ |
 | Mappings | 11 (11 confirmed) |
@@ -1418,7 +1421,7 @@ Reported state of the machine.
 
 | | |
 |---|---|
-| Type | _unspecified_ (unspecified) |
+| Type | `enum` (unspecified) |
 | Unit | _none recorded_ (none) |
 | Vertical | `robotics` |
 | Example | _none observed_ |
@@ -1449,7 +1452,7 @@ Load on the machine.
 | | |
 |---|---|
 | Type | _unspecified_ (unspecified) |
-| Unit | _none recorded_ (none) |
+| Unit | `kg` (declared) |
 | Vertical | `robotics` |
 | Example | _none observed_ |
 | Mappings | 7 (7 confirmed) |
@@ -1463,7 +1466,7 @@ Reported value for mode.
 
 | | |
 |---|---|
-| Type | _unspecified_ (unspecified) |
+| Type | `enum` (unspecified) |
 | Unit | _none recorded_ (none) |
 | Vertical | `robotics` |
 | Example | _none observed_ |
@@ -1509,7 +1512,7 @@ Temperature of the motor, in degC.
 | | |
 |---|---|
 | Type | `float` (inferred_from_unit) |
-| Unit | `degC` (derived) |
+| Unit | `C` (declared) |
 | Vertical | `robotics` |
 | Example | _none observed_ |
 | Mappings | 7 (7 confirmed) |
@@ -1524,7 +1527,7 @@ Force applied by the robot tool centre point.
 | | |
 |---|---|
 | Type | _unspecified_ (unspecified) |
-| Unit | _none recorded_ (none) |
+| Unit | `N` (declared) |
 | Vertical | `robotics` |
 | Example | _none observed_ |
 | Mappings | 6 (6 confirmed) |
@@ -1539,7 +1542,7 @@ Electrical current drawn by the battery.
 | | |
 |---|---|
 | Type | _unspecified_ (unspecified) |
-| Unit | _none recorded_ (none) |
+| Unit | `A` (declared) |
 | Vertical | `robotics` |
 | Example | _none observed_ |
 | Mappings | 6 (6 confirmed) |
@@ -1554,7 +1557,7 @@ Voltage at the battery.
 | | |
 |---|---|
 | Type | _unspecified_ (unspecified) |
-| Unit | _none recorded_ (none) |
+| Unit | `V` (declared) |
 | Vertical | `robotics` |
 | Example | _none observed_ |
 | Mappings | 6 (6 confirmed) |
@@ -1808,7 +1811,7 @@ Reported value for task status.
 
 | | |
 |---|---|
-| Type | `string` (inferred_from_name) |
+| Type | `enum` (declared) |
 | Unit | _none recorded_ (none) |
 | Vertical | `robotics` |
 | Example | _none observed_ |
@@ -1824,7 +1827,7 @@ Reported value for uptime seconds.
 | | |
 |---|---|
 | Type | _unspecified_ (unspecified) |
-| Unit | _none recorded_ (none) |
+| Unit | `s` (declared) |
 | Vertical | `robotics` |
 | Example | _none observed_ |
 | Mappings | 6 (6 confirmed) |
@@ -1839,7 +1842,7 @@ Reported value for wifi signal dbm.
 | | |
 |---|---|
 | Type | _unspecified_ (unspecified) |
-| Unit | _none recorded_ (none) |
+| Unit | `dBm` (declared) |
 | Vertical | `robotics` |
 | Example | _none observed_ |
 | Mappings | 6 (6 confirmed) |
@@ -2019,7 +2022,7 @@ Reported value for task completion rate.
 | | |
 |---|---|
 | Type | _unspecified_ (unspecified) |
-| Unit | _none recorded_ (none) |
+| Unit | `%` (declared) |
 | Vertical | `robotics` |
 | Example | _none observed_ |
 | Mappings | 5 (5 confirmed) |
@@ -2057,6 +2060,8 @@ Reported value for obstacle distance m, in m.
 
 Mapped from: `nearest_obstacle_m`, `clearance_m`, `min_obstacle_dist`, `obstacle_distance_m`
 
+---
+
 ## Additive manufacturing (`additive`)
 
 6 fields.
@@ -2068,7 +2073,7 @@ Temperature of the hotend.
 | | |
 |---|---|
 | Type | _unspecified_ (unspecified) |
-| Unit | _none recorded_ (none) |
+| Unit | `C` (declared) |
 | Vertical | `additive` |
 | Example | _none observed_ |
 | Mappings | 43 (1 confirmed) |
@@ -2098,7 +2103,7 @@ Reported value for filament used mm.
 | | |
 |---|---|
 | Type | _unspecified_ (unspecified) |
-| Unit | _none recorded_ (none) |
+| Unit | `mm` (declared) |
 | Vertical | `additive` |
 | Example | _none observed_ |
 | Mappings | 1 (1 confirmed) |
@@ -2151,6 +2156,8 @@ Reported value for hotend target.
 
 Mapped from: `tool0_target`
 
+---
+
 ## Vehicles and off-highway (`vehicle`)
 
 64 fields.
@@ -2177,7 +2184,7 @@ Pressure in the vehicle.
 | | |
 |---|---|
 | Type | _unspecified_ (unspecified) |
-| Unit | _none recorded_ (none) |
+| Unit | `bar` (declared) |
 | Vertical | `vehicle` |
 | Example | _none observed_ |
 | Mappings | 7 (7 confirmed) |
@@ -2207,7 +2214,7 @@ Pressure in the vehicle.
 | | |
 |---|---|
 | Type | _unspecified_ (unspecified) |
-| Unit | _none recorded_ (none) |
+| Unit | `bar` (declared) |
 | Vertical | `vehicle` |
 | Example | _none observed_ |
 | Mappings | 7 (7 confirmed) |
@@ -2237,7 +2244,7 @@ Pressure in the lubrication system.
 | | |
 |---|---|
 | Type | _unspecified_ (unspecified) |
-| Unit | _none recorded_ (none) |
+| Unit | `bar` (declared) |
 | Vertical | `vehicle` |
 | Example | _none observed_ |
 | Mappings | 7 (7 confirmed) |
@@ -2282,7 +2289,7 @@ Reported value for rpm.
 | | |
 |---|---|
 | Type | _unspecified_ (unspecified) |
-| Unit | _none recorded_ (none) |
+| Unit | `rpm` (declared) |
 | Vertical | `vehicle` |
 | Example | _none observed_ |
 | Mappings | 7 (7 confirmed) |
@@ -2342,7 +2349,7 @@ Pressure in the vehicle.
 | | |
 |---|---|
 | Type | _unspecified_ (unspecified) |
-| Unit | _none recorded_ (none) |
+| Unit | `bar` (declared) |
 | Vertical | `vehicle` |
 | Example | _none observed_ |
 | Mappings | 6 (6 confirmed) |
@@ -2417,7 +2424,7 @@ Pressure in the vehicle.
 | | |
 |---|---|
 | Type | _unspecified_ (unspecified) |
-| Unit | _none recorded_ (none) |
+| Unit | `bar` (declared) |
 | Vertical | `vehicle` |
 | Example | _none observed_ |
 | Mappings | 6 (6 confirmed) |
@@ -2447,7 +2454,7 @@ Load on the vehicle.
 | | |
 |---|---|
 | Type | _unspecified_ (unspecified) |
-| Unit | _none recorded_ (none) |
+| Unit | `%` (declared) |
 | Vertical | `vehicle` |
 | Example | _none observed_ |
 | Mappings | 6 (6 confirmed) |
@@ -2462,7 +2469,7 @@ Position of the vehicle.
 | | |
 |---|---|
 | Type | _unspecified_ (unspecified) |
-| Unit | _none recorded_ (none) |
+| Unit | `%` (declared) |
 | Vertical | `vehicle` |
 | Example | _none observed_ |
 | Mappings | 6 (6 confirmed) |
@@ -2537,7 +2544,7 @@ Speed of the vehicle.
 | | |
 |---|---|
 | Type | _unspecified_ (unspecified) |
-| Unit | _none recorded_ (none) |
+| Unit | `kph` (declared) |
 | Vertical | `vehicle` |
 | Example | _none observed_ |
 | Mappings | 6 (6 confirmed) |
@@ -2597,7 +2604,7 @@ Temperature of the vehicle, in degC.
 | | |
 |---|---|
 | Type | `float` (inferred_from_unit) |
-| Unit | `degC` (derived) |
+| Unit | `C` (declared) |
 | Vertical | `vehicle` |
 | Example | _none observed_ |
 | Mappings | 5 (5 confirmed) |
@@ -2612,7 +2619,7 @@ Pressure in the vehicle.
 | | |
 |---|---|
 | Type | _unspecified_ (unspecified) |
-| Unit | _none recorded_ (none) |
+| Unit | `bar` (declared) |
 | Vertical | `vehicle` |
 | Example | _none observed_ |
 | Mappings | 5 (5 confirmed) |
@@ -2627,7 +2634,7 @@ Pressure in the vehicle.
 | | |
 |---|---|
 | Type | _unspecified_ (unspecified) |
-| Unit | _none recorded_ (none) |
+| Unit | `bar` (declared) |
 | Vertical | `vehicle` |
 | Example | _none observed_ |
 | Mappings | 5 (5 confirmed) |
@@ -2687,7 +2694,7 @@ Temperature of the vehicle, in degC.
 | | |
 |---|---|
 | Type | `float` (inferred_from_unit) |
-| Unit | `degC` (derived) |
+| Unit | `C` (declared) |
 | Vertical | `vehicle` |
 | Example | _none observed_ |
 | Mappings | 5 (5 confirmed) |
@@ -2822,7 +2829,7 @@ Ratio for the vehicle.
 | | |
 |---|---|
 | Type | _unspecified_ (unspecified) |
-| Unit | _none recorded_ (none) |
+| Unit | `s` (declared) |
 | Vertical | `vehicle` |
 | Example | _none observed_ |
 | Mappings | 5 (5 confirmed) |
@@ -2927,7 +2934,7 @@ Speed of the vehicle.
 | | |
 |---|---|
 | Type | _unspecified_ (unspecified) |
-| Unit | _none recorded_ (none) |
+| Unit | `mph` (declared) |
 | Vertical | `vehicle` |
 | Example | _none observed_ |
 | Mappings | 5 (5 confirmed) |
@@ -2972,7 +2979,7 @@ Pressure in the vehicle.
 | | |
 |---|---|
 | Type | _unspecified_ (unspecified) |
-| Unit | _none recorded_ (none) |
+| Unit | `bar` (declared) |
 | Vertical | `vehicle` |
 | Example | _none observed_ |
 | Mappings | 5 (5 confirmed) |
@@ -2987,7 +2994,7 @@ Pressure in the vehicle.
 | | |
 |---|---|
 | Type | _unspecified_ (unspecified) |
-| Unit | _none recorded_ (none) |
+| Unit | `bar` (declared) |
 | Vertical | `vehicle` |
 | Example | _none observed_ |
 | Mappings | 5 (5 confirmed) |
@@ -3002,7 +3009,7 @@ Pressure in the vehicle.
 | | |
 |---|---|
 | Type | _unspecified_ (unspecified) |
-| Unit | _none recorded_ (none) |
+| Unit | `bar` (declared) |
 | Vertical | `vehicle` |
 | Example | _none observed_ |
 | Mappings | 5 (5 confirmed) |
@@ -3017,7 +3024,7 @@ Pressure in the vehicle.
 | | |
 |---|---|
 | Type | _unspecified_ (unspecified) |
-| Unit | _none recorded_ (none) |
+| Unit | `bar` (declared) |
 | Vertical | `vehicle` |
 | Example | _none observed_ |
 | Mappings | 5 (5 confirmed) |
@@ -3062,7 +3069,7 @@ Speed of the vehicle.
 | | |
 |---|---|
 | Type | _unspecified_ (unspecified) |
-| Unit | _none recorded_ (none) |
+| Unit | `rpm` (declared) |
 | Vertical | `vehicle` |
 | Example | _none observed_ |
 | Mappings | 5 (5 confirmed) |
@@ -3077,7 +3084,7 @@ Speed of the vehicle.
 | | |
 |---|---|
 | Type | _unspecified_ (unspecified) |
-| Unit | _none recorded_ (none) |
+| Unit | `rpm` (declared) |
 | Vertical | `vehicle` |
 | Example | _none observed_ |
 | Mappings | 5 (5 confirmed) |
@@ -3092,7 +3099,7 @@ Speed of the vehicle.
 | | |
 |---|---|
 | Type | _unspecified_ (unspecified) |
-| Unit | _none recorded_ (none) |
+| Unit | `rpm` (declared) |
 | Vertical | `vehicle` |
 | Example | _none observed_ |
 | Mappings | 5 (5 confirmed) |
@@ -3107,13 +3114,15 @@ Speed of the vehicle.
 | | |
 |---|---|
 | Type | _unspecified_ (unspecified) |
-| Unit | _none recorded_ (none) |
+| Unit | `rpm` (declared) |
 | Vertical | `vehicle` |
 | Example | _none observed_ |
 | Mappings | 5 (5 confirmed) |
 | OEM coverage | _generic tags only_ |
 
 Mapped from: `wheelspeed_rear_right`, `wheel_speed_rr`, `rr_wheel_rpm`, `rear_right_wheel_speed`, `WheelSpeedRR`
+
+---
 
 ## Autonomous mobile robots (`amr`)
 
@@ -3126,7 +3135,7 @@ Reported value for charge.
 | | |
 |---|---|
 | Type | _unspecified_ (unspecified) |
-| Unit | _none recorded_ (none) |
+| Unit | `%` (declared) |
 | Vertical | `amr` |
 | Example | _none observed_ |
 | Mappings | 6 (6 confirmed) |
@@ -3141,7 +3150,7 @@ Reported value for theta.
 | | |
 |---|---|
 | Type | _unspecified_ (unspecified) |
-| Unit | _none recorded_ (none) |
+| Unit | `deg` (declared) |
 | Vertical | `amr` |
 | Example | _none observed_ |
 | Mappings | 6 (6 confirmed) |
@@ -3171,7 +3180,7 @@ Voltage at the battery.
 | | |
 |---|---|
 | Type | _unspecified_ (unspecified) |
-| Unit | _none recorded_ (none) |
+| Unit | `V` (declared) |
 | Vertical | `amr` |
 | Example | _none observed_ |
 | Mappings | 5 (5 confirmed) |
@@ -3186,7 +3195,7 @@ Reported value for x.
 | | |
 |---|---|
 | Type | _unspecified_ (unspecified) |
-| Unit | _none recorded_ (none) |
+| Unit | `m` (declared) |
 | Vertical | `amr` |
 | Example | _none observed_ |
 | Mappings | 5 (5 confirmed) |
@@ -3201,7 +3210,7 @@ Reported value for y.
 | | |
 |---|---|
 | Type | _unspecified_ (unspecified) |
-| Unit | _none recorded_ (none) |
+| Unit | `m` (declared) |
 | Vertical | `amr` |
 | Example | _none observed_ |
 | Mappings | 5 (5 confirmed) |
@@ -3216,7 +3225,7 @@ Reported value for angular.
 | | |
 |---|---|
 | Type | _unspecified_ (unspecified) |
-| Unit | _none recorded_ (none) |
+| Unit | `rad/s` (declared) |
 | Vertical | `amr` |
 | Example | _none observed_ |
 | Mappings | 5 (5 confirmed) |
@@ -3231,7 +3240,7 @@ Reported value for linear.
 | | |
 |---|---|
 | Type | _unspecified_ (unspecified) |
-| Unit | _none recorded_ (none) |
+| Unit | `m/s` (declared) |
 | Vertical | `amr` |
 | Example | _none observed_ |
 | Mappings | 5 (5 confirmed) |
@@ -3245,7 +3254,7 @@ Reported value for operating mode.
 
 | | |
 |---|---|
-| Type | `string` (inferred_from_name) |
+| Type | `enum` (inferred_from_name) |
 | Unit | _none recorded_ (none) |
 | Vertical | `amr` |
 | Example | _none observed_ |
@@ -3268,6 +3277,8 @@ Reported value for estop.
 | OEM coverage | _generic tags only_ |
 
 Mapped from: `agv_e_stop`, `agv_estop`, `AgvEStop`, `amr_emergency_stop`
+
+---
 
 ## Universal (cross-vertical) (`universal`)
 
@@ -3335,7 +3346,7 @@ Mapped from: `AlarmCodeActual`, `raw_alm`, `alm`, `Msg No`, `current_fault_id`, 
 
 ### `part_count`
 
-Count of the machine.
+Number of parts COMPLETED, as the control counts them: the counter increments when a part's cycle ends (program end M30/M02, or where the part program increments it), e.g. FANUC #3901, Haas M30 counter #3901, MTConnect PartCount. While a part is being machined the counter still reads the previous total, so the part in progress is part_count + 1. Not attempted or started parts. Says nothing about quality: good and rejected parts are sensor_readings.good_parts and sensor_readings.reject_parts. A resettable lot counter and a lifetime counter both land here; the field does not say which, so compare deltas, not absolutes, across machines.
 
 | | |
 |---|---|
@@ -3355,7 +3366,7 @@ Temperature of the machine.
 | | |
 |---|---|
 | Type | `float` (observed) |
-| Unit | _none recorded_ (none) |
+| Unit | `C` (declared) |
 | Vertical | `universal` |
 | Example | `642.15` |
 | Mappings | 204 (204 confirmed) |
@@ -3370,7 +3381,7 @@ Temperature of the machine.
 | | |
 |---|---|
 | Type | `float` (observed) |
-| Unit | _none recorded_ (none) |
+| Unit | `C` (declared) |
 | Vertical | `universal` |
 | Example | `1400.6` |
 | Mappings | 191 (191 confirmed) |
@@ -3385,7 +3396,7 @@ Temperature of the machine.
 | | |
 |---|---|
 | Type | `float` (observed) |
-| Unit | _none recorded_ (none) |
+| Unit | `C` (declared) |
 | Vertical | `universal` |
 | Example | `1589.7` |
 | Mappings | 190 (190 confirmed) |
@@ -3400,7 +3411,7 @@ Pressure in the hydraulic system.
 | | |
 |---|---|
 | Type | `float` (observed) |
-| Unit | _none recorded_ (none) |
+| Unit | `bar` (declared) |
 | Vertical | `universal` |
 | Example | `2000.0` |
 | Mappings | 187 (151 confirmed) |
@@ -3415,7 +3426,7 @@ Pressure in the machine.
 | | |
 |---|---|
 | Type | `float` (observed) |
-| Unit | _none recorded_ (none) |
+| Unit | `bar` (declared) |
 | Vertical | `universal` |
 | Example | `14.62` |
 | Mappings | 184 (184 confirmed) |
@@ -3490,7 +3501,7 @@ Pressure in the machine.
 | | |
 |---|---|
 | Type | `float` (observed) |
-| Unit | _none recorded_ (none) |
+| Unit | `bar` (declared) |
 | Vertical | `universal` |
 | Example | `90.0` |
 | Mappings | 154 (154 confirmed) |
@@ -3505,7 +3516,7 @@ Reported value for cycle time.
 | | |
 |---|---|
 | Type | `float` (observed) |
-| Unit | _none recorded_ (none) |
+| Unit | `s` (declared) |
 | Vertical | `universal` |
 | Example | `45.2` |
 | Mappings | 154 (154 confirmed) |
@@ -3535,7 +3546,7 @@ Voltage at the machine.
 | | |
 |---|---|
 | Type | `integer` (observed) |
-| Unit | _none recorded_ (none) |
+| Unit | `V` (declared) |
 | Vertical | `universal` |
 | Example | `480` |
 | Mappings | 154 (154 confirmed) |
@@ -3579,7 +3590,7 @@ Reported state of the machine.
 
 | | |
 |---|---|
-| Type | `string` (observed) |
+| Type | `enum` (observed) |
 | Unit | _none recorded_ (none) |
 | Vertical | `universal` |
 | Example | `ACTIVE` |
@@ -3610,7 +3621,7 @@ Reported value for unplanned downtime.
 | | |
 |---|---|
 | Type | `integer` (observed) |
-| Unit | _none recorded_ (none) |
+| Unit | `h` (declared) |
 | Vertical | `universal` |
 | Example | `12` |
 | Mappings | 150 (150 confirmed) |
@@ -3625,7 +3636,7 @@ Reported value for planned downtime.
 | | |
 |---|---|
 | Type | `integer` (observed) |
-| Unit | _none recorded_ (none) |
+| Unit | `h` (declared) |
 | Vertical | `universal` |
 | Example | `30` |
 | Mappings | 149 (149 confirmed) |
@@ -3655,7 +3666,7 @@ Power draw of electrical power.
 | | |
 |---|---|
 | Type | `float` (observed) |
-| Unit | _none recorded_ (none) |
+| Unit | `kW` (declared) |
 | Vertical | `universal` |
 | Example | `12.5` |
 | Mappings | 148 (148 confirmed) |
@@ -3684,7 +3695,7 @@ Reported value for availability.
 
 | | |
 |---|---|
-| Type | `float` (observed) |
+| Type | `enum` (observed) |
 | Unit | _none recorded_ (none) |
 | Vertical | `universal` |
 | Example | `95.0` |
@@ -3700,7 +3711,7 @@ Speed of the machine.
 | | |
 |---|---|
 | Type | `integer` (observed) |
-| Unit | _none recorded_ (none) |
+| Unit | `%` (declared) |
 | Vertical | `universal` |
 | Example | `100` |
 | Mappings | 145 (145 confirmed) |
@@ -3715,7 +3726,7 @@ Reported value for quality rate.
 | | |
 |---|---|
 | Type | `float` (observed) |
-| Unit | _none recorded_ (none) |
+| Unit | `%` (declared) |
 | Vertical | `universal` |
 | Example | `98.5` |
 | Mappings | 144 (144 confirmed) |
@@ -3745,7 +3756,7 @@ Reported value for performance.
 | | |
 |---|---|
 | Type | `float` (observed) |
-| Unit | _none recorded_ (none) |
+| Unit | `%` (declared) |
 | Vertical | `universal` |
 | Example | `82.0` |
 | Mappings | 139 (139 confirmed) |
@@ -3760,7 +3771,7 @@ Reported value for oee.
 | | |
 |---|---|
 | Type | `float` (observed) |
-| Unit | _none recorded_ (none) |
+| Unit | `%` (declared) |
 | Vertical | `universal` |
 | Example | `72.5` |
 | Mappings | 136 (136 confirmed) |
@@ -4030,7 +4041,7 @@ Pressure in the machine.
 | | |
 |---|---|
 | Type | `integer` (observed) |
-| Unit | _none recorded_ (none) |
+| Unit | `bar` (declared) |
 | Vertical | `universal` |
 | Example | `130` |
 | Mappings | 80 (80 confirmed) |
@@ -4060,7 +4071,7 @@ Reported value for cooler condition.
 | | |
 |---|---|
 | Type | `integer` (observed) |
-| Unit | _none recorded_ (none) |
+| Unit | `%` (declared) |
 | Vertical | `universal` |
 | Example | `3` |
 | Mappings | 80 (80 confirmed) |
@@ -4120,7 +4131,7 @@ Reported value for pump leakage.
 | | |
 |---|---|
 | Type | `integer` (observed) |
-| Unit | _none recorded_ (none) |
+| Unit | `L/min` (declared) |
 | Vertical | `universal` |
 | Example | `0` |
 | Mappings | 80 (80 confirmed) |
@@ -4135,7 +4146,7 @@ Reported value for valve condition.
 | | |
 |---|---|
 | Type | `integer` (observed) |
-| Unit | _none recorded_ (none) |
+| Unit | `%` (declared) |
 | Vertical | `universal` |
 | Example | `73` |
 | Mappings | 80 (80 confirmed) |
@@ -4150,7 +4161,7 @@ Temperature of the machine.
 | | |
 |---|---|
 | Type | `float` (observed) |
-| Unit | _none recorded_ (none) |
+| Unit | `C` (declared) |
 | Vertical | `universal` |
 | Example | `298.1` |
 | Mappings | 80 (80 confirmed) |
@@ -4165,7 +4176,7 @@ Efficiency of the machine.
 | | |
 |---|---|
 | Type | `float` (observed) |
-| Unit | _none recorded_ (none) |
+| Unit | `%` (declared) |
 | Vertical | `universal` |
 | Example | `72.5` |
 | Mappings | 80 (80 confirmed) |
@@ -4180,7 +4191,7 @@ Power draw of electrical power.
 | | |
 |---|---|
 | Type | `float` (observed) |
-| Unit | _none recorded_ (none) |
+| Unit | `kW` (declared) |
 | Vertical | `universal` |
 | Example | `1.41` |
 | Mappings | 80 (80 confirmed) |
@@ -4195,7 +4206,7 @@ Efficiency of the machine.
 | | |
 |---|---|
 | Type | `float` (observed) |
-| Unit | _none recorded_ (none) |
+| Unit | `%` (declared) |
 | Vertical | `universal` |
 | Example | `91.5` |
 | Mappings | 80 (80 confirmed) |
@@ -4210,7 +4221,7 @@ Pressure in the machine.
 | | |
 |---|---|
 | Type | `float` (observed) |
-| Unit | _none recorded_ (none) |
+| Unit | `bar` (declared) |
 | Vertical | `universal` |
 | Example | `113.08` |
 | Mappings | 80 (80 confirmed) |
@@ -4225,7 +4236,7 @@ Pressure in the machine.
 | | |
 |---|---|
 | Type | `float` (observed) |
-| Unit | _none recorded_ (none) |
+| Unit | `bar` (declared) |
 | Vertical | `universal` |
 | Example | `155.64` |
 | Mappings | 80 (80 confirmed) |
@@ -4240,7 +4251,7 @@ Pressure in the machine.
 | | |
 |---|---|
 | Type | `float` (observed) |
-| Unit | _none recorded_ (none) |
+| Unit | `bar` (declared) |
 | Vertical | `universal` |
 | Example | `2.3` |
 | Mappings | 80 (80 confirmed) |
@@ -4255,7 +4266,7 @@ Pressure in the machine.
 | | |
 |---|---|
 | Type | `float` (observed) |
-| Unit | _none recorded_ (none) |
+| Unit | `bar` (declared) |
 | Vertical | `universal` |
 | Example | `0.0` |
 | Mappings | 80 (80 confirmed) |
@@ -4270,7 +4281,7 @@ Pressure in the machine.
 | | |
 |---|---|
 | Type | `float` (observed) |
-| Unit | _none recorded_ (none) |
+| Unit | `bar` (declared) |
 | Vertical | `universal` |
 | Example | `8.37` |
 | Mappings | 80 (80 confirmed) |
@@ -4285,7 +4296,7 @@ Pressure in the machine.
 | | |
 |---|---|
 | Type | `float` (observed) |
-| Unit | _none recorded_ (none) |
+| Unit | `bar` (declared) |
 | Vertical | `universal` |
 | Example | `1.31` |
 | Mappings | 80 (80 confirmed) |
@@ -4300,7 +4311,7 @@ Temperature of the machine.
 | | |
 |---|---|
 | Type | `float` (observed) |
-| Unit | _none recorded_ (none) |
+| Unit | `C` (declared) |
 | Vertical | `universal` |
 | Example | `308.6` |
 | Mappings | 80 (80 confirmed) |
@@ -4315,7 +4326,7 @@ Reported value for rotate.
 | | |
 |---|---|
 | Type | `float` (observed) |
-| Unit | _none recorded_ (none) |
+| Unit | `rpm` (declared) |
 | Vertical | `universal` |
 | Example | `418.55` |
 | Mappings | 80 (80 confirmed) |
@@ -4330,7 +4341,7 @@ Temperature of the machine.
 | | |
 |---|---|
 | Type | `float` (observed) |
-| Unit | _none recorded_ (none) |
+| Unit | `C` (declared) |
 | Vertical | `universal` |
 | Example | `35.44` |
 | Mappings | 80 (80 confirmed) |
@@ -4345,7 +4356,7 @@ Temperature of the machine.
 | | |
 |---|---|
 | Type | `float` (observed) |
-| Unit | _none recorded_ (none) |
+| Unit | `C` (declared) |
 | Vertical | `universal` |
 | Example | `40.84` |
 | Mappings | 80 (80 confirmed) |
@@ -4360,7 +4371,7 @@ Temperature of the machine.
 | | |
 |---|---|
 | Type | `float` (observed) |
-| Unit | _none recorded_ (none) |
+| Unit | `C` (declared) |
 | Vertical | `universal` |
 | Example | `38.66` |
 | Mappings | 80 (80 confirmed) |
@@ -4375,7 +4386,7 @@ Temperature of the machine.
 | | |
 |---|---|
 | Type | `float` (observed) |
-| Unit | _none recorded_ (none) |
+| Unit | `C` (declared) |
 | Vertical | `universal` |
 | Example | `46.93` |
 | Mappings | 80 (80 confirmed) |
@@ -4390,7 +4401,7 @@ Torque on the machine.
 | | |
 |---|---|
 | Type | `float` (observed) |
-| Unit | _none recorded_ (none) |
+| Unit | `Nm` (declared) |
 | Vertical | `universal` |
 | Example | `40.1` |
 | Mappings | 80 (80 confirmed) |
@@ -4435,7 +4446,7 @@ Reported value for volt.
 | | |
 |---|---|
 | Type | `float` (observed) |
-| Unit | _none recorded_ (none) |
+| Unit | `V` (declared) |
 | Vertical | `universal` |
 | Example | `176.22` |
 | Mappings | 80 (80 confirmed) |
@@ -4450,7 +4461,7 @@ Flow rate through the machine.
 | | |
 |---|---|
 | Type | `float` (observed) |
-| Unit | _none recorded_ (none) |
+| Unit | `L/min` (declared) |
 | Vertical | `universal` |
 | Example | `2.019` |
 | Mappings | 80 (80 confirmed) |
@@ -4465,7 +4476,7 @@ Flow rate through the machine.
 | | |
 |---|---|
 | Type | `float` (observed) |
-| Unit | _none recorded_ (none) |
+| Unit | `L/min` (declared) |
 | Vertical | `universal` |
 | Example | `8.4` |
 | Mappings | 80 (80 confirmed) |
@@ -4495,7 +4506,7 @@ Power draw of the motor.
 | | |
 |---|---|
 | Type | `float` (observed) |
-| Unit | _none recorded_ (none) |
+| Unit | `kW` (declared) |
 | Vertical | `universal` |
 | Example | `2503.56` |
 | Mappings | 77 (77 confirmed) |
@@ -4510,7 +4521,7 @@ Pressure in the machine.
 | | |
 |---|---|
 | Type | `float` (observed) |
-| Unit | _none recorded_ (none) |
+| Unit | `bar` (declared) |
 | Vertical | `universal` |
 | Example | `104.93` |
 | Mappings | 76 (76 confirmed) |
@@ -4644,7 +4655,7 @@ Reported state of the machine.
 
 | | |
 |---|---|
-| Type | `string` (inferred_from_name) |
+| Type | `enum` (declared) |
 | Unit | _none recorded_ (none) |
 | Vertical | `universal` |
 | Example | _none observed_ |
@@ -4675,7 +4686,7 @@ Load on the machine.
 | | |
 |---|---|
 | Type | _unspecified_ (unspecified) |
-| Unit | _none recorded_ (none) |
+| Unit | `kg` (declared) |
 | Vertical | `universal` |
 | Example | _none observed_ |
 | Mappings | 55 (1 confirmed) |
@@ -4690,7 +4701,7 @@ Speed of the machine.
 | | |
 |---|---|
 | Type | _unspecified_ (unspecified) |
-| Unit | _none recorded_ (none) |
+| Unit | `kph` (declared) |
 | Vertical | `universal` |
 | Example | _none observed_ |
 | Mappings | 54 (2 confirmed) |
@@ -4765,7 +4776,7 @@ Voltage at the battery.
 | | |
 |---|---|
 | Type | _unspecified_ (unspecified) |
-| Unit | _none recorded_ (none) |
+| Unit | `V` (declared) |
 | Vertical | `universal` |
 | Example | _none observed_ |
 | Mappings | 46 (8 confirmed) |
@@ -4825,7 +4836,7 @@ Temperature of the lubrication system.
 | | |
 |---|---|
 | Type | _unspecified_ (unspecified) |
-| Unit | _none recorded_ (none) |
+| Unit | `C` (declared) |
 | Vertical | `universal` |
 | Example | _none observed_ |
 | Mappings | 46 (7 confirmed) |
@@ -4885,7 +4896,7 @@ Temperature of the machine.
 | | |
 |---|---|
 | Type | _unspecified_ (unspecified) |
-| Unit | _none recorded_ (none) |
+| Unit | `C` (declared) |
 | Vertical | `universal` |
 | Example | _none observed_ |
 | Mappings | 44 (6 confirmed) |
@@ -4930,7 +4941,7 @@ Temperature of the print bed.
 | | |
 |---|---|
 | Type | _unspecified_ (unspecified) |
-| Unit | _none recorded_ (none) |
+| Unit | `C` (declared) |
 | Vertical | `universal` |
 | Example | _none observed_ |
 | Mappings | 43 (1 confirmed) |
@@ -4990,7 +5001,7 @@ Reported value for location altitude.
 | | |
 |---|---|
 | Type | _unspecified_ (unspecified) |
-| Unit | _none recorded_ (none) |
+| Unit | `m` (declared) |
 | Vertical | `universal` |
 | Example | _none observed_ |
 | Mappings | 40 (1 confirmed) |
@@ -5020,7 +5031,7 @@ Temperature of the motor.
 | | |
 |---|---|
 | Type | _unspecified_ (unspecified) |
-| Unit | _none recorded_ (none) |
+| Unit | `C` (declared) |
 | Vertical | `universal` |
 | Example | _none observed_ |
 | Mappings | 39 (0 confirmed) |
@@ -5035,7 +5046,7 @@ Pressure in the lubrication system.
 | | |
 |---|---|
 | Type | _unspecified_ (unspecified) |
-| Unit | _none recorded_ (none) |
+| Unit | `bar` (declared) |
 | Vertical | `universal` |
 | Example | _none observed_ |
 | Mappings | 39 (7 confirmed) |
@@ -5049,7 +5060,7 @@ Reported value for machine mode.
 
 | | |
 |---|---|
-| Type | `string` (inferred_from_name) |
+| Type | `enum` (inferred_from_name) |
 | Unit | _none recorded_ (none) |
 | Vertical | `universal` |
 | Example | _none observed_ |
@@ -5110,7 +5121,7 @@ Temperature of the hydraulic system.
 | | |
 |---|---|
 | Type | _unspecified_ (unspecified) |
-| Unit | _none recorded_ (none) |
+| Unit | `C` (declared) |
 | Vertical | `universal` |
 | Example | _none observed_ |
 | Mappings | 35 (6 confirmed) |
@@ -5140,7 +5151,7 @@ Temperature of the machine.
 | | |
 |---|---|
 | Type | _unspecified_ (unspecified) |
-| Unit | _none recorded_ (none) |
+| Unit | `C` (declared) |
 | Vertical | `universal` |
 | Example | _none observed_ |
 | Mappings | 31 (1 confirmed) |
@@ -5170,7 +5181,7 @@ Temperature of the machine.
 | | |
 |---|---|
 | Type | _unspecified_ (unspecified) |
-| Unit | _none recorded_ (none) |
+| Unit | `C` (declared) |
 | Vertical | `universal` |
 | Example | _none observed_ |
 | Mappings | 30 (2 confirmed) |
@@ -5185,7 +5196,7 @@ Temperature of the machine.
 | | |
 |---|---|
 | Type | _unspecified_ (unspecified) |
-| Unit | _none recorded_ (none) |
+| Unit | `C` (declared) |
 | Vertical | `universal` |
 | Example | _none observed_ |
 | Mappings | 29 (1 confirmed) |
@@ -5200,7 +5211,7 @@ Temperature of the machine.
 | | |
 |---|---|
 | Type | _unspecified_ (unspecified) |
-| Unit | _none recorded_ (none) |
+| Unit | `C` (declared) |
 | Vertical | `universal` |
 | Example | _none observed_ |
 | Mappings | 29 (0 confirmed) |
@@ -5335,7 +5346,7 @@ Reported value for program runtime seconds.
 | | |
 |---|---|
 | Type | _unspecified_ (unspecified) |
-| Unit | _none recorded_ (none) |
+| Unit | `s` (declared) |
 | Vertical | `universal` |
 | Example | _none observed_ |
 | Mappings | 6 (6 confirmed) |
@@ -5395,7 +5406,7 @@ Reported value for last cycle time seconds.
 | | |
 |---|---|
 | Type | _unspecified_ (unspecified) |
-| Unit | _none recorded_ (none) |
+| Unit | `s` (declared) |
 | Vertical | `universal` |
 | Example | _none observed_ |
 | Mappings | 1 (1 confirmed) |
@@ -5440,7 +5451,7 @@ Reported value for print time seconds.
 | | |
 |---|---|
 | Type | _unspecified_ (unspecified) |
-| Unit | _none recorded_ (none) |
+| Unit | `s` (declared) |
 | Vertical | `universal` |
 | Example | _none observed_ |
 | Mappings | 1 (1 confirmed) |
@@ -5542,55 +5553,88 @@ Mapped from: `Service_Hours_Remaining`
 
 ## Vocabulary tier: declared but unmapped
 
-328 canonical names the reference implementation accepts and emits, with
-no vendor tag mappings in the corpus yet. They are `provenance: vocabulary` in
-`fields.json` and carry `mapping_count: 0`. Vendor tags for these are the most
-useful contribution right now.
+677 canonical names with no vendor tag mappings in the corpus yet. They are
+`provenance: vocabulary` in `fields.json` and carry `mapping_count: 0`. Vendor tags
+for these are the most useful contribution right now.
 
-220 of them declare a unit; the rest declare none.
-They come from two sources: 300 from the deterministic vertical packs and 28
-from the 2026-08-22 energy sprint.
+526 of them declare a unit; the rest declare none. 557 are the target of at least one
+pack in [`packs/`](../packs/README.md) (`emitted_by: pack`); the other 120 are declared
+in the registry with no shipped pack targeting them yet (`emitted_by: registry`).
+
+### Removed in v3.0.0
+
+`cip_conductivity_ms` is renamed to `cip_conductivity_ms_cm`. The old name ended in
+`_ms` and read as milliseconds, typing a conductivity as a duration. The unit is mS/cm.
 
 ### Contracts withheld
 
-None. v2.0.0 withheld three three-phase AC contracts (`ac_voltage_phase_a`,
-`ac_current_phase_c`, `ac_voltage_phase_c`) because the generator had read the
-phase letter as a unit — `_a` as Amps, `_c` as Celsius — typing a voltage as a
-current and two electrical fields as temperatures that accept Fahrenheit.
-
-Fixed upstream on 2026-08-26. All six `ac_*_phase_*` fields now publish a real
-contract (V and A, bounded from 0), and the publisher fails the build if a field
-named for one physical quantity is ever typed as another.
+None.
 
 ### By declared unit
 
-**%** (33)
+**%** (51)
 
-`battery_remaining_pct`, `battery_soc_pct`, `battery_soh_pct`, `bucket_fill_pct`, `co2_concentration_pct`, `coolant_level_pct`, `cooling_valve_pct`, `cpu_utilization_pct`, `damper_position_pct`, `dissolved_oxygen_pct`, `dpf_soot_load_pct`, `engine_torque_pct`, `fan_speed_pct`, `fuel_level_pct`, `gpu_utilization_pct`, `heating_valve_pct`, `memory_utilization_pct`, `mixed_air_damper_pct`, `output_load_pct`, `outside_air_damper_pct`, `oven_humidity_pct`, `pdu_load_pct`, `polytropic_efficiency_pct`, `pump_efficiency_pct`, `reactor_level_pct`, `relative_humidity_pct`, `servo_load_c_pct`, `servo_load_pct`, `servo_load_x_pct`, `servo_load_y_pct`, `servo_load_z_pct`, `tc_slip_pct`, `throttle_pct`
+`battery_remaining_pct`, `battery_soc_pct`, `battery_soh_pct`, `bed_power_pct`, `blower_vfd_speed_pct`, `bucket_fill_pct`, `co2_concentration_pct`, `conveyor.scanner_read_rate_pct`, `coolant_level_pct`, `cooling_valve_pct`, `cpu_utilization_pct`, `damper_position_pct`, `def_level_pct`, `dissolved_oxygen_pct`, `dpf_soot_load_pct`, `engine_torque_pct`, `fan_speed_pct`, `fuel_level_pct`, `geothermal.ncg.fraction_pct`, `geothermal.separator.level_pct`, `geothermal.steam.quality_pct`, `geothermal.turbine.governor_valve_pct`, `gpu_utilization_pct`, `heating_valve_pct`, `hotend_power_pct`, `memory_utilization_pct`, `mixed_air_damper_pct`, `non_revenue_water_pct`, `output_load_pct`, `outside_air_damper_pct`, `oven_humidity_pct`, `pdu_load_pct`, `polytropic_efficiency_pct`, `print_progress_pct`, `pump_efficiency_pct`, `pump_speed_pct`, `reactor_level_pct`, `relative_humidity_pct`, `servo_load_c_pct`, `servo_load_pct`, `servo_load_x_pct`, `servo_load_y_pct`, `servo_load_z_pct`, `tank_level_pct`, `tc_slip_pct`, `throttle_pct`, `undercarriage_wear_pct`, `ups_load_pct`, `uv_transmittance_pct`, `valve_position_pct`, `vfd_output_pct`
 
-**A** (8)
+**1/cm** (1)
 
-`ac_current_phase_a`, `battery_current_a`, `dc_current_a`, `drive_current_x_a`, `drive_current_y_a`, `drive_current_z_a`, `line_current_a`, `pdu_outlet_current_a`
+`uv254_abs_cm`
 
-**C** (84)
+**A** (32)
 
-`alarm_high_c`, `alarm_low_c`, `ambient_temperature_c`, `battery_cell_temp_max_c`, `battery_temperature_c`, `bearing_drive_end_temperature_c`, `bearing_non_drive_end_temperature_c`, `brake_temperature_c`, `chassis_temperature_c`, `chilled_water_return_temp_c`, `chilled_water_supply_temp_c`, `chilled_water_temperature_c`, `cip_temperature_c`, `cold_storage_temperature_c`, `column_bottom_temperature_c`, `column_top_temperature_c`, `condenser_temp_c`, `condenser_temperature_c`, `condenser_water_return_temp_c`, `condenser_water_supply_temp_c`, `coolant_temperature_c`, `cpu_temperature_c`, `cutout_high_c`, `cutout_low_c`, `discharge_air_temp_c`, `drive_temperature_x_c`, `drive_temperature_y_c`, `drive_temperature_z_c`, `evaporator_temp_c`, `evaporator_temperature_c`, `exhaust_temperature_c`, `holding_tube_temperature_c`, `hx_inlet_cold_c`, `hx_inlet_hot_c`, `hx_outlet_cold_c`, `hx_outlet_hot_c`, `hydraulic_temperature_c`, `inlet_temperature_c`, `intake_temperature_c`, `internal_temperature_c`, `inverter_cabinet_temp_c`, `jacket_temperature_c`, `mechanical_seal_temperature_c`, `mixed_air_temp_c`, `mixer_temperature_c`, `motor_temperature_c`, `motor_winding_temperature_c`, `oil_temperature_c`, `other_temperature_c`, `outside_air_temp_c`, `oven_temperature_c`, `panel_temperature_c`, `pasteurizer_temperature_c`, `product_temperature_c`, `reactor_temperature_c`, `retarder_temperature_c`, `return_air_temp_c`, `return_air_temperature_c`, `shelf_temperature_c`, `space_temp_c`, `space_temperature_c`, `spindle_temperature_c`, `sterilizer_temperature_c`, `supply_air_temp_c`, `supply_air_temperature_c`, `temperature_air_c`, `temperature_c`, `temperature_condenser_c`, `temperature_defrost_c`, `temperature_differential_c`, `temperature_evaporator_c`, `temperature_product_c`, `temperature_setpoint_c`, `temperature_suction_c`, `temperature_zone_1_c`, `temperature_zone_2_c`, `temperature_zone_3_c`, `temperature_zone_4_c`, `temperature_zone_5_c`, `temperature_zone_6_c`, `transformer_temperature_c`, `transmission_temperature_c`, `vessel_temperature_c`, `zone_temp_c`
+`ac_current_phase_a`, `ac_current_phase_b`, `ac_current_phase_c`, `alternator_current_a`, `amr.battery.charge_current_a`, `battery_current_a`, `blower_current_a`, `dc_current_a`, `drive_current_x_a`, `drive_current_y_a`, `drive_current_z_a`, `ground_fault_current_a`, `line_current_a`, `motor_current_a`, `motors.drive.current_a`, `motors.fl.current_a`, `motors.fr.current_a`, `motors.left.current_a`, `motors.lift.current_a`, `motors.right.current_a`, `motors.rl.current_a`, `motors.rr.current_a`, `motors.steer.current_a`, `pdu_outlet_current_a`, `pump_current_a`, `pv_string_current_a`, `robot.joint.0.current`, `robot.joint.1.current`, `robot.joint.2.current`, `robot.joint.3.current`, `robot.joint.4.current`, `robot.joint.5.current`
 
-**Hz** (1)
+**C** (152)
 
-`grid_frequency_hz`
+`alarm_high_c`, `alarm_low_c`, `ambient_temp_c`, `ambient_temperature`, `ambient_temperature_c`, `amr.battery.temperature_c`, `battery_cell_temp_max_c`, `battery_temperature_c`, `bearing_drive_end_temperature_c`, `bearing_non_drive_end_temperature_c`, `bearing_temperature`, `bed_target_temperature_c`, `bed_temperature_c`, `blower_discharge_temp_c`, `blower_oil_temp_c`, `brake_temperature_c`, `cdu_liquid_temperature_c`, `cdu_return_temp_c`, `cdu_supply_temp_c`, `chamber_temperature_c`, `chassis_temperature_c`, `chilled_water_return_temp_c`, `chilled_water_supply_temp_c`, `chilled_water_temperature_c`, `cip_temperature_c`, `cold_storage_temperature_c`, `column_bottom_temperature_c`, `column_top_temperature_c`, `condenser_temp_c`, `condenser_temperature_c`, `condenser_water_return_temp_c`, `condenser_water_supply_temp_c`, `coolant_temperature`, `coolant_temperature_c`, `cpu_temperature_c`, `cutout_high_c`, `cutout_low_c`, `digester_temp_c`, `discharge_air_temp_c`, `dpf_inlet_temp_c`, `dpf_outlet_temp_c`, `drive_temperature_x_c`, `drive_temperature_y_c`, `drive_temperature_z_c`, `engine_coolant_temp_c`, `engine_oil_temp_c`, `evaporator_temp_c`, `evaporator_temperature_c`, `exhaust_temp_c`, `exhaust_temperature_c`, `fuel_temp_c`, `gearbox_temperature`, `geothermal.brine.temperature_c`, `geothermal.condensing.temperature_c`, `geothermal.cooling.inlet_temperature_c`, `geothermal.cooling.outlet_temperature_c`, `geothermal.downhole.temperature_c`, `geothermal.esp.motor_temperature_c`, `geothermal.turbine.exhaust_temperature_c`, `heated_bed_target_temperature_c`, `heated_bed_temperature_c`, `holding_tube_temperature_c`, `hotend_target_temperature_c`, `hotend_temperature_c`, `hx_inlet_cold_c`, `hx_inlet_hot_c`, `hx_outlet_cold_c`, `hx_outlet_hot_c`, `hydraulic_temp_c`, `hydraulic_temperature`, `hydraulic_temperature_c`, `inlet_temperature_c`, `intake_manifold_temp_c`, `intake_temperature_c`, `intercooler_temp_c`, `internal_temperature_c`, `inverter_cabinet_temp_c`, `inverter_heatsink_temp_c`, `inverter_other_temp_c`, `inverter_transformer_temp_c`, `jacket_temperature_c`, `mechanical_seal_temperature_c`, `mixed_air_temp_c`, `mixer_temperature_c`, `motor_temperature`, `motor_temperature_c`, `motor_winding_temperature_c`, `motors.drive.temperature`, `motors.fl.temperature`, `motors.fr.temperature`, `motors.left.temperature`, `motors.lift.temperature`, `motors.right.temperature`, `motors.rl.temperature`, `motors.rr.temperature`, `motors.steer.temperature`, `oil_temperature`, `oil_temperature_c`, `other_temperature_c`, `outside_air_temp_c`, `oven_temperature_c`, `panel_temperature_c`, `pasteurizer_temperature_c`, `pinda_probe_temperature_c`, `product_temperature_c`, `reactor_temperature_c`, `retarder_temperature_c`, `return_air_temp_c`, `return_air_temperature_c`, `robot.controller.temperature`, `robot.joint.0.drive_temperature`, `robot.joint.0.temperature`, `robot.joint.1.drive_temperature`, `robot.joint.1.temperature`, `robot.joint.2.drive_temperature`, `robot.joint.2.temperature`, `robot.joint.3.drive_temperature`, `robot.joint.3.temperature`, `robot.joint.4.drive_temperature`, `robot.joint.4.temperature`, `robot.joint.5.drive_temperature`, `robot.joint.5.temperature`, `shelf_temperature_c`, `space_temp_c`, `space_temperature_c`, `spindle_temperature_c`, `sterilizer_temperature_c`, `supply_air_temp_c`, `supply_air_temperature_c`, `temperature_air_c`, `temperature_c`, `temperature_condenser_c`, `temperature_defrost_c`, `temperature_differential_c`, `temperature_evaporator_c`, `temperature_product_c`, `temperature_setpoint_c`, `temperature_suction_c`, `temperature_zone_1_c`, `temperature_zone_2_c`, `temperature_zone_3_c`, `temperature_zone_4_c`, `temperature_zone_5_c`, `temperature_zone_6_c`, `transformer_temperature_c`, `transmission_temp_c`, `transmission_temperature_c`, `vessel_temperature_c`, `water_temperature_c`, `winding_temperature`, `zone_temp_c`, `zone_temperature_c`
+
+**CU** (1)
+
+`color_cu`
+
+**Hz** (3)
+
+`grid_frequency_hz`, `inverter_ac_frequency_hz`, `vfd_output_frequency_hz`
 
 **K** (2)
 
 `subcooling_k`, `superheat_k`
 
-**Nm** (5)
+**L** (2)
 
-`agitator_torque_nm`, `cap_torque_nm`, `joint_effort_0_nm`, `mixer_torque_nm`, `swing_torque_nm`
+`idle_fuel_used_l`, `total_fuel_used_l`
 
-**V** (4)
+**L/h** (1)
 
-`battery_voltage_v`, `dc_bus_voltage_v`, `dc_voltage_v`, `line_voltage_v`
+`fuel_rate_lph`
+
+**L/min** (2)
+
+`cdu_flow_rate_lpm`, `flow_rate_lpm`
+
+**N** (3)
+
+`robot.tcp.force_x`, `robot.tcp.force_y`, `robot.tcp.force_z`
+
+**NTU** (3)
+
+`effluent_turbidity_ntu`, `influent_turbidity_ntu`, `turbidity_ntu`
+
+**Nm** (11)
+
+`agitator_torque_nm`, `cap_torque_nm`, `joint_effort_0_nm`, `mixer_torque_nm`, `robot.joint.0.torque`, `robot.joint.1.torque`, `robot.joint.2.torque`, `robot.joint.3.torque`, `robot.joint.4.torque`, `robot.joint.5.torque`, `swing_torque_nm`
+
+**V** (13)
+
+`ac_voltage_ll_ab`, `ac_voltage_ll_bc`, `ac_voltage_ll_ca`, `ac_voltage_phase_a`, `ac_voltage_phase_b`, `ac_voltage_phase_c`, `alternator_voltage`, `battery_voltage_v`, `dc_bus_voltage_v`, `dc_voltage_v`, `geothermal.esp.motor_voltage_v`, `line_voltage_v`, `pv_string_voltage_v`
+
+**VA** (1)
+
+`apparent_power_va`
+
+**W** (1)
+
+`dc_power_w`
 
 **W/m2** (1)
 
@@ -5600,13 +5644,29 @@ named for one physical quantity is ever typed as another.
 
 `dc_energy_total_wh`
 
-**bar** (22)
+**bar** (33)
 
-`air_pressure_bar`, `cip_pressure_bar`, `column_pressure_bar`, `compressor_discharge_pressure_bar`, `compressor_suction_pressure_bar`, `condenser_pressure_bar`, `discharge_pressure_bar`, `hydraulic_pressure_bar`, `interstage_pressure_bar`, `mechanical_seal_chamber_pressure_bar`, `oil_pressure_bar`, `pump_differential_pressure_bar`, `pump_discharge_pressure_bar`, `pump_head_pressure_bar`, `pump_suction_pressure_bar`, `reactor_pressure_bar`, `seal_pressure_bar`, `sterilizer_pressure_bar`, `suction_pressure_bar`, `swing_pressure_bar`, `tire_pressure_bar`, `vessel_pressure_bar`
+`air_pressure_bar`, `cip_pressure_bar`, `column_pressure_bar`, `compressor_discharge_pressure_bar`, `compressor_suction_pressure_bar`, `condenser_pressure_bar`, `discharge_pressure_bar`, `geothermal.casing.pressure_bar`, `geothermal.condensing.pressure_bar`, `geothermal.downhole.pressure_bar`, `geothermal.esp.intake_pressure_bar`, `geothermal.esp.outlet_pressure_bar`, `geothermal.exchanger.delta_p_bar`, `geothermal.injection.pressure_bar`, `geothermal.separator.pressure_bar`, `geothermal.turbine.exhaust_pressure_bar`, `geothermal.turbine.inlet_pressure_bar`, `geothermal.wellhead.pressure_bar`, `hydraulic_pressure_bar`, `interstage_pressure_bar`, `mechanical_seal_chamber_pressure_bar`, `oil_pressure_bar`, `pump_differential_pressure_bar`, `pump_discharge_pressure_bar`, `pump_head_pressure_bar`, `pump_suction_pressure_bar`, `reactor_pressure_bar`, `seal_pressure_bar`, `sterilizer_pressure_bar`, `suction_pressure_bar`, `swing_pressure_bar`, `tire_pressure_bar`, `vessel_pressure_bar`
 
-**h** (3)
+**cycles** (1)
 
-`compressor_runtime_hours`, `fuel_rate_l_h`, `runtime_hours`
+`charge_cycles`
+
+**days** (1)
+
+`sludge_age_days`
+
+**deg** (15)
+
+`boom_angle_deg`, `bucket_angle_deg`, `gps_heading_deg`, `gps_latitude`, `gps_longitude`, `robot.joint.0.position`, `robot.joint.1.position`, `robot.joint.2.position`, `robot.joint.3.position`, `robot.joint.4.position`, `robot.joint.5.position`, `robot.tcp.orientation_rx`, `robot.tcp.orientation_ry`, `robot.tcp.orientation_rz`, `swing_angle_deg`
+
+**h** (8)
+
+`blower_runtime_hours`, `compressor_runtime_hours`, `engine_hours`, `filter_runtime_hours`, `fuel_rate_l_h`, `pump_runtime_hours`, `runtime_hours`, `water_age_hours`
+
+**kPa** (15)
+
+`barometric_pressure_kpa`, `blower_pressure_kpa`, `brake_air_pressure_kpa`, `diffuser_pressure_kpa`, `discharge_pressure_kpa`, `distribution_pressure_kpa`, `engine_oil_pressure_kpa`, `hydraulic_pressure_kpa`, `pressure_kpa`, `service_pressure_kpa`, `suction_pressure_kpa`, `system_pressure_kpa`, `track_tension_kpa`, `transmission_oil_pressure_kpa`, `turbo_boost_pressure_kpa`
 
 **kVA** (1)
 
@@ -5616,71 +5676,138 @@ named for one physical quantity is ever typed as another.
 
 `reactive_power_kvar`
 
-**kW** (10)
+**kW** (12)
 
-`active_power_kw`, `charge_rate_kw`, `condenser_duty_kw`, `dc_power_kw`, `discharge_rate_kw`, `inverter_output_kw`, `peak_demand_kw`, `power_consumption_kw`, `reboiler_duty_kw`, `stirrer_power_kw`
+`active_power_kw`, `charge_rate_kw`, `condenser_duty_kw`, `cooling_load_kw`, `dc_power_kw`, `discharge_rate_kw`, `inverter_output_kw`, `it_load_kw`, `peak_demand_kw`, `power_consumption_kw`, `reboiler_duty_kw`, `stirrer_power_kw`
 
 **kWh** (3)
 
 `battery_capacity_kwh`, `energy_delivered_kwh`, `energy_received_kwh`
 
-**kph** (2)
+**kg** (2)
 
-`ground_speed_kph`, `vehicle_speed_kph`
+`conveyor.package_weight_kg`, `platform_load_kg`
 
-**m** (1)
+**km** (1)
 
-`altitude_m`
+`odometer_km`
 
-**m/s** (6)
+**kph** (4)
 
-`airspeed_m_s`, `climb_rate_m_s`, `commanded_linear_velocity_m_s`, `groundspeed_m_s`, `linear_velocity_m_s`, `wind_speed_m_s`
+`cruise_control_set_km_h`, `ground_speed_kph`, `vehicle_speed_km_h`, `vehicle_speed_kph`
+
+**m** (14)
+
+`altitude_m`, `amr.distance_to_target_m`, `amr.odometer_m`, `basin_level_m`, `clearwell_level_m`, `filter_head_loss_m`, `gps_altitude_m`, `lift_height_m`, `lift_station_level_m`, `reservoir_level_m`, `sludge_blanket_level_m`, `tank_level_m`, `well_level_m`, `wet_well_level_m`
+
+**m/min** (2)
+
+`belt_speed_mpm`, `conveyor.belt_speed`
+
+**m/s** (7)
+
+`airspeed_m_s`, `climb_rate_m_s`, `commanded_linear_velocity_m_s`, `conveyor_speed_m_s`, `groundspeed_m_s`, `linear_velocity_m_s`, `wind_speed_m_s`
 
 **m/s2** (1)
 
 `accel_z_m_s2`
 
+**m3** (1)
+
+`total_flow_m3`
+
+**m3/h** (14)
+
+`backwash_flow_m3_h`, `blower_airflow_m3_h`, `effluent_flow_m3_h`, `filter_flow_m3_h`, `flow_rate_m3_h`, `geothermal.brine.flow_m3_h`, `geothermal.cooling.flow_m3_h`, `geothermal.injection.rate_m3_h`, `headworks_flow_m3_h`, `hydrant_flow_m3_h`, `influent_flow_m3_h`, `leak_rate_m3_h`, `ras_flow_m3_h`, `was_flow_m3_h`
+
+**mJ/cm2** (1)
+
+`uv_dosage_mj_cm2`
+
+**mL/g** (1)
+
+`svi_ml_g`
+
+**mS/cm** (1)
+
+`cip_conductivity_ms_cm`
+
+**mV** (1)
+
+`orp_mv`
+
+**mW/cm2** (1)
+
+`uv_intensity_mw_cm2`
+
 **mbar** (1)
 
 `chamber_pressure_mbar`
 
-**min** (2)
+**mg.min/L** (1)
 
-`runtime_remaining_min`, `sterilization_cycle_time_min`
+`ct_value_mg_min_l`
 
-**mm** (3)
+**mg/L** (29)
 
-`position_x_mm`, `position_y_mm`, `position_z_mm`
+`aeration_do_mg_l`, `alum_dose_mg_l`, `ammonia_mg_l`, `ammonium_mg_l`, `bod_mg_l`, `booster_chlorine_mg_l`, `chemical_feed_rate_mg_l`, `chlorine_residual_mg_l`, `coagulant_dose_mg_l`, `cod_mg_l`, `dissolved_oxygen_mg_l`, `ferric_dose_mg_l`, `free_chlorine_mg_l`, `lime_dose_mg_l`, `mlss_mg_l`, `mlvss_mg_l`, `nitrate_mg_l`, `nitrite_mg_l`, `orthophosphate_mg_l`, `permit_limit_ammonia_mg_l`, `permit_limit_bod_mg_l`, `permit_limit_phosphorus_mg_l`, `permit_limit_tss_mg_l`, `phosphorus_mg_l`, `polymer_dose_mg_l`, `tds_mg_l`, `total_chlorine_mg_l`, `total_phosphorus_mg_l`, `tss_mg_l`
+
+**min** (4)
+
+`backwash_duration_min`, `contact_time_min`, `runtime_remaining_min`, `sterilization_cycle_time_min`
+
+**mm** (12)
+
+`amr.lift_height_mm`, `extruder_position_mm`, `filament_diameter_mm`, `layer_height_mm`, `nozzle_diameter_mm`, `position_x_mm`, `position_y_mm`, `position_z_mm`, `robot.tcp.position_x`, `robot.tcp.position_y`, `robot.tcp.position_z`, `tool_length_offset_mm`
 
 **mm/min** (1)
 
 `feed_rate_mm_min`
 
-**mm/s** (5)
+**mm/s** (9)
 
-`vibration_drive_end_axial_mm_s`, `vibration_drive_end_radial_mm_s`, `vibration_non_drive_end_axial_mm_s`, `vibration_non_drive_end_radial_mm_s`, `vibration_rms_mm_s`
+`blower_vibration_mm_s`, `geothermal.esp.motor_housing_vibration_mm_s`, `print_speed_mm_s`, `vibration_drive_end_axial_mm_s`, `vibration_drive_end_radial_mm_s`, `vibration_non_drive_end_axial_mm_s`, `vibration_non_drive_end_radial_mm_s`, `vibration_rms`, `vibration_rms_mm_s`
 
-**ms** (1)
+**ohm** (1)
 
-`cip_conductivity_ms`
+`insulation_resistance_ohm`
+
+**ppm** (1)
+
+`co2_ppm`
 
 **psi** (8)
 
 `brake_pressure_psi`, `hydraulic_pressure_psi`, `oil_pressure_psi`, `tire_pressure_lf_psi`, `tire_pressure_lr_psi`, `tire_pressure_rf_psi`, `tire_pressure_rr_psi`, `transmission_pressure_psi`
 
+**pwm_0_127** (2)
+
+`heated_bed_heater_pwm_output`, `hotend_heater_pwm_output`
+
+**rad/s** (7)
+
+`joint_velocity_0_rad_s`, `robot.joint.0.velocity`, `robot.joint.1.velocity`, `robot.joint.2.velocity`, `robot.joint.3.velocity`, `robot.joint.4.velocity`, `robot.joint.5.velocity`
+
 **ratio** (1)
 
 `power_factor`
 
-**rpm** (8)
+**rpm** (21)
 
-`agitator_speed_rpm`, `fan_speed_rpm`, `impeller_rotational_speed_rpm`, `joint_speed_rpm`, `mixer_speed_rpm`, `pump_speed_rpm`, `stirrer_speed_rpm`, `turret_speed_rpm`
+`agitator_speed_rpm`, `blower_speed_rpm`, `fan_speed_rpm`, `geothermal.turbine.shaft_speed_rpm`, `impeller_rotational_speed_rpm`, `joint_speed_rpm`, `mixer_speed_rpm`, `motor_speed_rpm`, `motors.drive.speed_rpm`, `motors.fl.speed_rpm`, `motors.fr.speed_rpm`, `motors.left.speed_rpm`, `motors.lift.speed_rpm`, `motors.right.speed_rpm`, `motors.rl.speed_rpm`, `motors.rr.speed_rpm`, `motors.steer.speed_rpm`, `pto_speed_rpm`, `pump_speed_rpm`, `stirrer_speed_rpm`, `turret_speed_rpm`
 
-**s** (1)
+**s** (4)
 
-`joint_velocity_0_rad_s`
+`amr.battery.time_remaining_s`, `amr.charge_time_s`, `amr.idle_time_s`, `robot.controller.uptime_s`
 
-**(no unit declared)** (108)
+**tonne** (1)
 
-`ac_current_phase_b`, `ac_current_phase_c`, `ac_voltage_ll_ab`, `ac_voltage_ll_bc`, `ac_voltage_ll_ca`, `ac_voltage_phase_a`, `ac_voltage_phase_b`, `ac_voltage_phase_c`, `active_program`, `active_tool_id`, `alarm_count`, `alarm_label`, `auto_mode_active`, `availability_state`, `batch_volume_liters`, `battery_current_ca`, `battery_voltage_mv`, `belt_speed_mpm`, `charge_cycles`, `chiller_efficiency_kw_ton`, `chiller_status`, `cip_flow_lpm`, `co2_ppm`, `compression_force_kn`, `compression_ratio`, `compressor_current_amps_1`, `compressor_current_amps_2`, `compressor_relay_state`, `compute_throughput`, `condenser_pressure`, `controller_mode`, `cooling_capacity_tons`, `cooling_command`, `defrost_relay_state`, `defrost_state`, `dig_force_kn`, `discharge_pressure`, `disk_read_iops`, `disk_write_iops`, `divert_valve_status`, `door_interlock_open`, `door_state`, `downtime_category`, `downtime_planned`, `ejection_force_kn`, `error_count`, `estop_active`, `evaporator_pressure`, `event_flags_2`, `fan_relay_state`, `fill_level_ml`, `fill_speed_bpm`, `filter_status`, `fouling_factor`, `fuel_consumption_lph`, `gear_position`, `gps_fix_type`, `gps_satellites`, `gpu_clock_mhz`, `heading_deg`, `heating_command`, `inverter_event_flags`, `inverter_state`, `jacket_flow_lpm`, `joint_position_0_rad`, `label_speed_bpm`, `machine_name`, `memory_bandwidth`, `memory_used_gb`, `motor_current_amps`, `network_rx_bytes`, `network_tx_bytes`, `npsh_available_m`, `npsh_required_m`, `occupancy_state`, `odometer_km`, `oil_pressure`, `output_apparent_power_va`, `pasteurizer_flow_lpm`, `payload_tonnes`, `percent_rated_load_amps`, `ph`, `pitch_rad`, `power_draw_watts`, `power_usage_effectiveness`, `psu_input_voltage`, `pump_cavitation_index`, `pump_flow_lpm`, `pump_flow_rate_m3h`, `pump_head_m`, `reflux_ratio`, `reject_count`, `relay_state`, `return_air_flow_cfm`, `return_fan_status`, `roll_rad`, `suction_pressure`, `supply_air_flow_cfm`, `supply_fan_status`, `supply_static_pressure`, `tablet_hardness_kp`, `tablet_weight_mg`, `transfer_cause`, `ups_status_bitmask`, `vibration_rms`, `viscosity_cp`, `yaw_rad`, `zone_co2_ppm`
+`payload_tonnes`
 
+**uS/cm** (1)
+
+`conductivity_us_cm`
+
+**(no unit declared)** (151)
+
+`active_program`, `active_tool_id`, `alarm_count`, `alarm_label`, `amr.docking_state`, `amr.duty_cycles`, `amr.error_code`, `amr.error_count`, `amr.mission_id`, `amr.navigation_state`, `amr.obstacle_detected`, `amr.picks_completed`, `amr.robot_state`, `amr.safety_stop_active`, `amr.tasks_completed`, `arc_fault_detected`, `arc_flash_detected`, `auto_mode_active`, `availability_state`, `backwash_status`, `batch_volume_liters`, `battery_current_ca`, `battery_voltage_mv`, `bed_adhesion_score`, `breaker_state`, `breaker_trip_count`, `chiller_efficiency_kw_ton`, `chiller_status`, `cip_flow_lpm`, `compression_force_kn`, `compression_ratio`, `compressor_current_amps_1`, `compressor_current_amps_2`, `compressor_relay_state`, `compute_throughput`, `condenser_pressure`, `controller_mode`, `conveyor.diverter_state`, `conveyor.diverter_state_2`, `conveyor.jam_detected`, `conveyor.reject_count`, `conveyor.throughput_per_hour`, `conveyor.throughput_per_minute`, `conveyor.total_throughput`, `conveyor.zone_1_occupied`, `conveyor.zone_2_occupied`, `conveyor.zone_occupied`, `cooling_capacity_tons`, `cooling_command`, `cruise_control_active`, `defrost_relay_state`, `defrost_state`, `dig_force_kn`, `discharge_pressure`, `disk_read_iops`, `disk_write_iops`, `divert_valve_status`, `door_interlock_open`, `door_state`, `downtime_category`, `downtime_planned`, `dpf_regen_state`, `effluent_ph`, `ejection_force_kn`, `error_count`, `estop_active`, `evaporator_pressure`, `event_flags_2`, `fan_relay_state`, `filament_flow_rate`, `fill_level_ml`, `fill_speed_bpm`, `filter_status`, `fouling_factor`, `fuel_consumption_lph`, `gear_position`, `geothermal.esp.run_state`, `geothermal.turbine.overspeed_trip_armed`, `geothermal.wellhead.master_valve_state`, `gps_fix_type`, `gps_satellites`, `gpu_clock_mhz`, `ground_fault_detected`, `heading_deg`, `heating_command`, `influent_ph`, `inverter_event_flags`, `inverter_event_flags_2`, `inverter_event_flags_vendor`, `inverter_state`, `inverter_state_vendor`, `jacket_flow_lpm`, `joint_position_0_rad`, `label_speed_bpm`, `lockout_tagout_active`, `machine_name`, `main_break_count`, `memory_bandwidth`, `memory_used_gb`, `motor_current_amps`, `network_rx_bytes`, `network_tx_bytes`, `npsh_available_m`, `npsh_required_m`, `occupancy_state`, `oil_pressure`, `output_apparent_power_va`, `overcurrent_trip_active`, `parking_brake_active`, `pasteurizer_flow_lpm`, `percent_rated_load_amps`, `permit_exceedance`, `permit_limit_ph_high`, `permit_limit_ph_low`, `ph`, `pitch_rad`, `power_draw_watts`, `power_usage_effectiveness`, `psu_input_voltage`, `pto_active`, `pump_cavitation_index`, `pump_flow_lpm`, `pump_flow_rate_m3h`, `pump_head_m`, `pump_starts`, `pump_status`, `reflux_ratio`, `reject_count`, `relay_state`, `return_air_flow_cfm`, `return_fan_status`, `robot.motor_on`, `robot.operating_mode`, `robot.safety.gate_state`, `roll_rad`, `service_brake_active`, `spindle_position_commanded`, `suction_pressure`, `supply_air_flow_cfm`, `supply_fan_status`, `supply_static_pressure`, `surge_protection_state`, `tablet_hardness_kp`, `tablet_weight_mg`, `thermal_trip_active`, `transfer_cause`, `transmission_gear`, `ups_status_bitmask`, `viscosity_cp`, `yaw_rad`, `zone_co2_ppm`

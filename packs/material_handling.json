@@ -1,0 +1,13 @@
+{
+  "id": "material_handling",
+  "standard": "material_handling",
+  "vertical": "logistics",
+  "oems": [
+    "*"
+  ],
+  "mapping_count": 1,
+  "mappings": {
+    "conveyor_speed": "conveyor_speed_m_s"
+  },
+  "units": {}
+}

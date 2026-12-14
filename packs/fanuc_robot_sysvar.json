@@ -1,0 +1,13 @@
+{
+  "id": "fanuc_robot_sysvar",
+  "standard": "fanuc_robot_sysvar",
+  "vertical": "robotics",
+  "oems": [
+    "fanuc"
+  ],
+  "mapping_count": 1,
+  "mappings": {
+    "$mcr.$genoverride": "sensor_readings.speed_override"
+  },
+  "units": {}
+}

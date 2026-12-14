@@ -1,0 +1,13 @@
+{
+  "id": "abb_robot",
+  "standard": "abb_robot",
+  "vertical": "robotics",
+  "oems": [
+    "abb"
+  ],
+  "mapping_count": 1,
+  "mappings": {
+    "robotspeed": "joint_speed_rpm"
+  },
+  "units": {}
+}

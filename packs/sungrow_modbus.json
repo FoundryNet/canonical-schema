@@ -1,0 +1,182 @@
+{
+  "id": "sungrow_modbus",
+  "standard": "sungrow_modbus",
+  "vertical": "energy",
+  "oems": [
+    "sungrow",
+    "sungrow_shx",
+    "sh10rt"
+  ],
+  "source": "github.com/mkaiser/Sungrow-SHx-Inverter-Modbus-Home-Assistant, a maintained published Modbus map for Sungrow SH-series hybrid inverters. Names, units, addresses and fixed scales are read from that map, not recalled.",
+  "mapping_count": 30,
+  "mappings": {
+    "apha": "ac_current_phase_a",
+    "aphb": "ac_current_phase_b",
+    "aphc": "ac_current_phase_c",
+    "battery charging power": "charge_rate_kw",
+    "battery discharging power": "discharge_rate_kw",
+    "battery level": "battery_soc_pct",
+    "battery state of health": "battery_soh_pct",
+    "battery temperature": "battery_cell_temp_max_c",
+    "battery voltage": "battery_voltage",
+    "daily pv generation & battery discharge": "energy_kwh",
+    "grid frequency": "grid_frequency_hz",
+    "inverter temperature": "inverter_cabinet_temp_c",
+    "mppt1 current": "dc_current_a",
+    "mppt1 voltage": "dc_voltage_v",
+    "phase a current": "line_current_a",
+    "phase a voltage": "line_voltage_v",
+    "phvpha": "ac_voltage_phase_a",
+    "phvphb": "ac_voltage_phase_b",
+    "phvphc": "ac_voltage_phase_c",
+    "power factor": "power_factor",
+    "ppvphab": "ac_voltage_ll_ab",
+    "ppvphbc": "ac_voltage_ll_bc",
+    "ppvphca": "ac_voltage_ll_ca",
+    "reactive power": "reactive_power_kvar",
+    "total active power": "active_power_kw",
+    "total dc power": "inverter_output_kw",
+    "total exported energy": "energy_delivered_kwh",
+    "total imported energy": "energy_received_kwh",
+    "total pv generation": "energy_delivered_kwh",
+    "va": "apparent_power_va"
+  },
+  "units": {
+    "apha": "A",
+    "aphb": "A",
+    "aphc": "A",
+    "battery charging power": "W",
+    "battery discharging power": "W",
+    "battery level": "%",
+    "battery state of health": "%",
+    "battery temperature": "C",
+    "battery voltage": "V",
+    "daily pv generation & battery discharge": "kWh",
+    "grid frequency": "Hz",
+    "inverter temperature": "C",
+    "mppt1 current": "A",
+    "mppt1 voltage": "V",
+    "phase a current": "A",
+    "phase a voltage": "V",
+    "phvpha": "V",
+    "phvphb": "V",
+    "phvphc": "V",
+    "ppvphab": "V",
+    "ppvphbc": "V",
+    "ppvphca": "V",
+    "reactive power": "var",
+    "total active power": "W",
+    "total dc power": "W",
+    "total exported energy": "kWh",
+    "total imported energy": "kWh",
+    "total pv generation": "kWh",
+    "va": "VA"
+  },
+  "provenance": {
+    "modbus_addresses": {
+      "Battery charging power": {},
+      "Battery discharging power": {},
+      "Battery level": {
+        "address": "13022 # reg 13023",
+        "data_type": "uint16",
+        "scale": "0.1"
+      },
+      "Battery state of health": {
+        "address": "13023 # reg 13024",
+        "data_type": "uint16",
+        "scale": "0.1"
+      },
+      "Battery temperature": {
+        "address": "13024 # reg 13025",
+        "data_type": "int16",
+        "scale": "0.1"
+      },
+      "Battery voltage": {
+        "address": "13019 # reg 13020",
+        "data_type": "uint16",
+        "scale": "0.1"
+      },
+      "Daily PV generation & battery discharge": {
+        "address": "5002 # reg 5003",
+        "data_type": "uint16",
+        "scale": "0.1"
+      },
+      "Grid frequency": {
+        "address": "5241 # reg 5242",
+        "data_type": "uint16",
+        "scale": "0.01"
+      },
+      "Inverter temperature": {
+        "address": "5007 # reg 5008",
+        "data_type": "int16",
+        "scale": "0.1"
+      },
+      "MPPT1 current": {
+        "address": "5011 # reg 5012",
+        "data_type": "uint16",
+        "scale": "0.1"
+      },
+      "MPPT1 voltage": {
+        "address": "5010 # reg 5011",
+        "data_type": "uint16",
+        "scale": "0.1"
+      },
+      "Phase A current": {
+        "address": "13030 # reg 13031",
+        "data_type": "int16",
+        "scale": "0.1"
+      },
+      "Phase A voltage": {
+        "address": "5018 # reg: 5019",
+        "data_type": "uint16",
+        "scale": "0.1"
+      },
+      "Power factor": {
+        "address": "5034 # reg 5035",
+        "data_type": "int16",
+        "scale": "0.001"
+      },
+      "Reactive power": {
+        "address": "5032 # reg 5033",
+        "data_type": "int32",
+        "scale": "1"
+      },
+      "Total DC power": {
+        "address": "5016 # reg 5017",
+        "data_type": "uint32",
+        "scale": "1"
+      },
+      "Total PV generation": {
+        "address": "13002 # reg 13003",
+        "data_type": "uint32",
+        "scale": "0.1"
+      },
+      "Total active power": {
+        "address": "13033 # reg 13034",
+        "data_type": "int32",
+        "scale": "1"
+      },
+      "Total exported energy": {
+        "address": "13045 # reg 13046",
+        "data_type": "uint32",
+        "scale": "0.1"
+      },
+      "Total imported energy": {
+        "address": "13036 # reg 13037",
+        "data_type": "uint32",
+        "scale": "0.1"
+      }
+    },
+    "registers_in_source_map": 152,
+    "registers_mapped": 20,
+    "scaling": "Fixed per-register `scale` in the map, NOT SunSpec scale-factor registers. The exponent lives in documentation rather than on the wire, so a client that has not been told cannot detect it from the data.",
+    "tier": "vendor_doc",
+    "unit_overrides": {
+      "Reactive power": {
+        "corrected_to": "var",
+        "reason": "Reactive power is measured in vars. The map declares W because Home Assistant has no reactive-power device_class. Physical quantity beats the transcription.",
+        "source_declares": "W"
+      }
+    }
+  }
+}

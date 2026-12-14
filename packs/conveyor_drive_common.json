@@ -1,0 +1,30 @@
+{
+  "id": "conveyor_drive_common",
+  "standard": "conveyor_drive_common",
+  "vertical": "logistics",
+  "oems": [
+    "*"
+  ],
+  "mapping_count": 18,
+  "mappings": {
+    "belt_speed": "conveyor.belt_speed",
+    "conveyor_jam": "conveyor.jam_detected",
+    "dc_bus_voltage": "dc_bus_voltage_v",
+    "dc_bus_volts": "dc_bus_voltage_v",
+    "drive_amps": "motor_current_a",
+    "drive_fault_code": "alarm_code",
+    "drive_output_current": "motor_current_a",
+    "drive_output_freq": "vfd_output_frequency_hz",
+    "fault_code": "alarm_code",
+    "jam_alarm": "conveyor.jam_detected",
+    "jam_detect": "conveyor.jam_detected",
+    "jam_detected": "conveyor.jam_detected",
+    "motor_amps": "motor_current_a",
+    "motor_current": "motor_current_a",
+    "mtr_amps": "motor_current_a",
+    "vfd_fault_code": "alarm_code",
+    "vfd_output_freq": "vfd_output_frequency_hz",
+    "vfd_output_frequency": "vfd_output_frequency_hz"
+  },
+  "units": {}
+}

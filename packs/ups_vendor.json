@@ -1,0 +1,39 @@
+{
+  "id": "ups_vendor",
+  "standard": "ups_vendor",
+  "vertical": "ups",
+  "oems": [
+    "vertiv",
+    "liebert",
+    "eaton",
+    "apc",
+    "cyberpower",
+    "riello",
+    "socomec"
+  ],
+  "mapping_count": 11,
+  "mappings": {
+    "autonomymin": "runtime_remaining_min",
+    "fin": "grid_frequency_hz",
+    "fout": "grid_frequency_hz",
+    "ibat": "dc_current_a",
+    "iout": "line_current_a",
+    "loadpct": "output_load_pct",
+    "socpct": "battery_soc_pct",
+    "tbat": "battery_cell_temp_max_c",
+    "vbat": "battery_voltage",
+    "vin": "line_voltage_v",
+    "vout": "line_voltage_v"
+  },
+  "units": {
+    "fin": "Hz",
+    "fout": "Hz",
+    "ibat": "A",
+    "iout": "A",
+    "socpct": "%",
+    "tbat": "C",
+    "vbat": "V",
+    "vin": "V",
+    "vout": "V"
+  }
+}

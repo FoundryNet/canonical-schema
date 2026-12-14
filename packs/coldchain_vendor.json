@@ -1,0 +1,25 @@
+{
+  "id": "coldchain_vendor",
+  "standard": "coldchain_vendor",
+  "vertical": "cold_chain",
+  "oems": [
+    "carel",
+    "emerson",
+    "copeland",
+    "eliwell",
+    "dixell",
+    "danfoss"
+  ],
+  "mapping_count": 8,
+  "mappings": {
+    "cabinettemp": "temperature_air_c",
+    "coiltemp": "evaporator_temperature_c",
+    "comphours": "compressor_runtime_hours",
+    "defroststatus": "defrost_state",
+    "probe1": "temperature_zone_1_c",
+    "probe2": "temperature_zone_2_c",
+    "pv": "temperature_air_c",
+    "sr": "temperature_setpoint_c"
+  },
+  "units": {}
+}

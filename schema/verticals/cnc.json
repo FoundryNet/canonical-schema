@@ -1,7 +1,7 @@
 {
   "vertical": "cnc",
   "description": "CNC machine tools. Spindles, axes, feeds, tooling, coolant.",
-  "field_count": 82,
+  "field_count": 83,
   "fields": [
     "axes.0.load_percent",
     "axes.0.position_actual",
@@ -81,6 +81,7 @@
     "spindle_voltage",
     "tool_condition",
     "tool_id",
+    "tool_length_offset_mm",
     "tool_life_remaining",
     "tool_life_used",
     "tool_number",

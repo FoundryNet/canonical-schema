@@ -1,0 +1,37 @@
+{
+  "id": "food_beverage_process",
+  "standard": "food_beverage_process",
+  "vertical": "food_beverage",
+  "oems": [
+    "food",
+    "food_beverage",
+    "fnb"
+  ],
+  "mapping_count": 23,
+  "mappings": {
+    "belt_speed": "conveyor.belt_speed",
+    "box_temp": "cold_storage_temperature_c",
+    "cap_torque": "cap_torque_nm",
+    "compressor_discharge": "compressor_discharge_pressure_bar",
+    "compressor_suction": "compressor_suction_pressure_bar",
+    "divert_valve": "divert_valve_status",
+    "evaporator_temp": "evaporator_temperature_c",
+    "exhaust_temp": "exhaust_temp_c",
+    "fill_level": "fill_level_ml",
+    "fill_speed": "fill_speed_bpm",
+    "flow_rate": "pasteurizer_flow_lpm",
+    "holding_tube_temp": "holding_tube_temperature_c",
+    "humidity": "oven_humidity_pct",
+    "label_speed": "label_speed_bpm",
+    "mixer_speed": "mixer_speed_rpm",
+    "mixer_temperature": "mixer_temperature_c",
+    "mixer_torque": "mixer_torque_nm",
+    "oven_temperature": "oven_temperature_c",
+    "pasteurizer_temp": "pasteurizer_temperature_c",
+    "reject_count": "reject_count",
+    "subcooling": "subcooling_k",
+    "superheat": "superheat_k",
+    "viscosity": "viscosity_cp"
+  },
+  "units": {}
+}

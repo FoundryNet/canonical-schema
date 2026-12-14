@@ -6,17 +6,17 @@ alarm_severity.alarm_group,corpus,string,,False,,instantaneous,universal,114,Rep
 alarm_severity.axis_number,corpus,string,,False,,instantaneous,universal,111,Reported value for axis number.
 amr.battery.charge,corpus,,%,True,percent,instantaneous,amr,6,Reported value for charge.
 amr.battery.charging,corpus,,,False,,instantaneous,amr,5,Reported value for charging.
-amr.battery.voltage,corpus,,,False,,instantaneous,amr,5,Voltage at the battery.
+amr.battery.voltage,corpus,,V,False,voltage,instantaneous,amr,5,Voltage at the battery.
 amr.operating_mode,corpus,enum,,False,,instantaneous,amr,4,Reported value for operating mode.
-amr.position.theta,corpus,,,False,,instantaneous,amr,6,Reported value for theta.
-amr.position.x,corpus,,,False,,instantaneous,amr,5,Reported value for x.
-amr.position.y,corpus,,,False,,instantaneous,amr,5,Reported value for y.
+amr.position.theta,corpus,,deg,False,angle,instantaneous,amr,6,Reported value for theta.
+amr.position.x,corpus,,m,False,length,instantaneous,amr,5,Reported value for x.
+amr.position.y,corpus,,m,False,length,instantaneous,amr,5,Reported value for y.
 amr.safety.estop,corpus,,,False,,instantaneous,amr,4,Reported value for estop.
-amr.velocity.angular,corpus,,,False,,instantaneous,amr,5,Reported value for angular.
-amr.velocity.linear,corpus,,,False,,instantaneous,amr,5,Reported value for linear.
+amr.velocity.angular,corpus,,rad/s,False,,instantaneous,amr,5,Reported value for angular.
+amr.velocity.linear,corpus,,m/s,False,linear_speed,instantaneous,amr,5,Reported value for linear.
 axes.0.load_percent,corpus,float,%,True,percent,instantaneous,cnc,215,"Load on a machine axis, in %."
 axes.0.position_actual,corpus,float,mm,True,length,instantaneous,cnc,232,Position of a machine axis.
-axes.0.temperature_c,corpus,float,degC,True,temperature,instantaneous,cnc,222,"Temperature of a machine axis, in degC."
+axes.0.temperature_c,corpus,float,C,True,temperature,instantaneous,cnc,222,"Temperature of a machine axis, in degC."
 axes.1.position_actual,corpus,float,mm,True,length,instantaneous,cnc,211,Position of a machine axis.
 axes.2.position_actual,corpus,float,mm,True,length,instantaneous,cnc,203,Position of a machine axis.
 axes.a_load_pct,corpus,float,%,True,percent,instantaneous,cnc,3,"Load on a machine axis, in %."
@@ -68,7 +68,7 @@ axes.z_voltage,corpus,,,False,,instantaneous,cnc,7,Voltage at a machine axis.
 axis_count,corpus,integer,,False,,cumulative,universal,1,Count of the machine.
 battery_voltage,corpus,,V,True,voltage,instantaneous,universal,46,Voltage at the battery.
 cnc.axis.load,corpus,,%,True,percent,instantaneous,cnc,6,Load on the machine.
-cnc.coolant.pressure,corpus,,,False,,instantaneous,cnc,6,Pressure in the coolant circuit.
+cnc.coolant.pressure,corpus,,bar,True,pressure,instantaneous,cnc,6,Pressure in the coolant circuit.
 cnc.path.feedrate,corpus,,mm/min,True,linear_speed,instantaneous,cnc,9,Reported value for feedrate.
 cnc.spindle.rotary_velocity,corpus,,rpm,True,rotational,instantaneous,cnc,4,Velocity of the spindle.
 coolant_status,corpus,string,,False,,instantaneous,cnc,6,Reported value for coolant status.
@@ -100,13 +100,13 @@ identity.controller_model,corpus,string,,False,,instantaneous,universal,6,Report
 idle_hours,corpus,float,h,True,time,instantaneous,universal,43,"Cumulative runtime of the machine, in h."
 last_cycle_time_seconds,corpus,,s,False,time,instantaneous,universal,1,Reported value for last cycle time seconds.
 load_count,corpus,integer,,False,,cumulative,universal,37,Load on the machine.
-location_altitude,corpus,,mm,True,length,instantaneous,universal,40,Reported value for location altitude.
+location_altitude,corpus,,m,True,length,instantaneous,universal,40,Reported value for location altitude.
 location_latitude,corpus,,,False,,instantaneous,universal,35,Reported value for location latitude.
 location_longitude,corpus,,,False,,instantaneous,universal,43,Reported value for location longitude.
 machine_id,corpus,string,,False,,instantaneous,universal,117,Identifier of the machine.
 machine_mode,corpus,enum,,False,,instantaneous,universal,38,Reported value for machine mode.
-machine_state,corpus,string,,False,,instantaneous,universal,57,Reported state of the machine.
-machining_state,corpus,string,,False,,instantaneous,cnc,9,Reported state of the machine.
+machine_state,corpus,enum,,False,,instantaneous,universal,57,Reported state of the machine.
+machining_state,corpus,enum,,False,,instantaneous,cnc,9,Reported state of the machine.
 maintenance_desc,corpus,string,,False,,instantaneous,universal,122,Reported value for maintenance desc.
 maintenance_type,corpus,string,,False,,instantaneous,universal,105,Reported value for maintenance type.
 max_axes,corpus,,,False,,instantaneous,universal,1,Reported value for max axes.
@@ -137,7 +137,7 @@ operating_hours,corpus,float,h,True,time,cumulative,universal,227,"Cumulative ru
 operational_settings.setting_1,corpus,float,,False,,instantaneous,universal,88,Reported value for setting 1.
 operational_settings.setting_2,corpus,float,,False,,instantaneous,universal,89,Reported value for setting 2.
 pallet_position,corpus,,,False,,instantaneous,universal,7,Position of the machine.
-part_count,corpus,integer,,False,,cumulative,universal,212,Count of the machine.
+part_count,corpus,integer,,False,,cumulative,universal,212,"Number of parts COMPLETED, as the control counts them: the counter increments when a part's cycle ends (program end M30/M02, or where the part program increments it), e.g. FANUC #3901, Haas M30 counter #3901, MTConnect PartCount. While a part is being machined the counter still reads the previous total, so the part in progress is part_count + 1. Not attempted or started parts. Says nothing about quality: good and rejected parts are sensor_readings.good_parts and sensor_readings.reject_parts. A resettable lot counter and a lifetime counter both land here; the field does not say which, so compare deltas, not absolutes, across machines."
 parts_count,corpus,integer,,False,,cumulative,universal,68,Count of the machine.
 payload_kg,corpus,float,kg,True,mass,instantaneous,universal,153,"Load on the machine, in kg."
 payload_total,corpus,,kg,True,mass,cumulative,universal,55,Load on the machine.
@@ -152,25 +152,25 @@ program_number,corpus,,,False,,instantaneous,universal,9,Reported value for prog
 program_runtime_seconds,corpus,,s,False,time,cumulative,universal,6,Reported value for program runtime seconds.
 progress_pct,corpus,float,%,True,percent,instantaneous,universal,1,"Completion progress of the machine, in %."
 rapid_override_pct,corpus,float,%,True,percent,setpoint,cnc,44,"Operator override applied to the machine, in %."
-robot.joint.current,corpus,,,False,,instantaneous,robotics,12,Electrical current drawn by a robot joint.
+robot.joint.current,corpus,,A,False,current,instantaneous,robotics,12,Electrical current drawn by a robot joint.
 robot.joint.effort,corpus,,Nm,True,torque,instantaneous,robotics,18,Reported value for effort.
-robot.joint.position,corpus,,,False,,instantaneous,robotics,33,Position of a robot joint.
-robot.joint.temperature,corpus,,,False,,instantaneous,robotics,18,Temperature of a robot joint.
-robot.joint.velocity,corpus,,,False,,instantaneous,robotics,11,Velocity of a robot joint.
-robot.mode,corpus,,,False,,instantaneous,robotics,12,Reported value for mode.
+robot.joint.position,corpus,,deg,False,angle,instantaneous,robotics,33,Position of a robot joint.
+robot.joint.temperature,corpus,,C,False,temperature,instantaneous,robotics,18,Temperature of a robot joint.
+robot.joint.velocity,corpus,,rad/s,False,,instantaneous,robotics,11,Velocity of a robot joint.
+robot.mode,corpus,enum,,False,,instantaneous,robotics,12,Reported value for mode.
 robot.payload,corpus,,kg,True,mass,instantaneous,robotics,7,Load on the machine.
-robot.program.state,corpus,,,False,,instantaneous,robotics,10,Reported state of the machine.
-robot.safety.mode,corpus,,,False,,instantaneous,robotics,7,Reported value for mode.
+robot.program.state,corpus,enum,,False,,instantaneous,robotics,10,Reported state of the machine.
+robot.safety.mode,corpus,enum,,False,,instantaneous,robotics,7,Reported value for mode.
 robot.safety.protective_stop,corpus,,,False,,instantaneous,robotics,14,Reported value for protective stop.
 robot.safety.status_bits,corpus,,,False,,instantaneous,robotics,5,Reported value for status bits.
 robot.speed_scaling,corpus,,,False,,instantaneous,robotics,8,Speed of the machine.
-robot.tcp.force,corpus,,,False,,instantaneous,robotics,6,Force applied by the robot tool centre point.
+robot.tcp.force,corpus,,N,False,force,instantaneous,robotics,6,Force applied by the robot tool centre point.
 robot.tcp.pose,corpus,,,False,,instantaneous,robotics,24,Reported value for pose.
-robot.tcp.speed,corpus,,,False,,instantaneous,robotics,15,Speed of the robot tool centre point.
+robot.tcp.speed,corpus,,mm/s,False,linear_speed,instantaneous,robotics,15,Speed of the robot tool centre point.
 robot.tool.current,corpus,,,False,,instantaneous,robotics,7,Electrical current drawn by the machine.
-ros.battery_current,corpus,,,False,,instantaneous,robotics,6,Electrical current drawn by the battery.
+ros.battery_current,corpus,,A,False,current,instantaneous,robotics,6,Electrical current drawn by the battery.
 ros.battery_pct,corpus,float,%,True,percent,instantaneous,robotics,7,"Reported value for battery pct, in %."
-ros.battery_voltage,corpus,,,False,,instantaneous,robotics,6,Voltage at the battery.
+ros.battery_voltage,corpus,,V,False,voltage,instantaneous,robotics,6,Voltage at the battery.
 ros.camera_fps,corpus,,,False,,instantaneous,robotics,5,Reported value for camera fps.
 ros.cycle_count,corpus,integer,,False,,cumulative,robotics,5,Count of the machine.
 ros.end_effector_force,corpus,,,False,,instantaneous,robotics,5,Force applied by the machine.
@@ -192,7 +192,7 @@ ros.joint_6_position,corpus,,,False,,instantaneous,robotics,6,Position of a robo
 ros.joint_6_torque,corpus,,,False,,instantaneous,robotics,6,Torque on a robot joint.
 ros.lidar_point_density,corpus,,,False,,instantaneous,robotics,5,Identifier of the machine.
 ros.localization_confidence,corpus,,,False,,instantaneous,robotics,6,Identifier of the machine.
-ros.motor_temp_c,corpus,float,degC,True,temperature,instantaneous,robotics,7,"Temperature of the motor, in degC."
+ros.motor_temp_c,corpus,float,C,True,temperature,instantaneous,robotics,7,"Temperature of the motor, in degC."
 ros.nav2_recovery_count,corpus,integer,,False,,cumulative,robotics,6,Count of the machine.
 ros.obstacle_distance_m,corpus,float,m,False,,cumulative,robotics,4,"Reported value for obstacle distance m, in m."
 ros.path_deviation_m,corpus,float,m,False,,instantaneous,robotics,5,"Reported value for path deviation m, in m."
@@ -201,13 +201,13 @@ ros.payload_utilization_pct,corpus,float,%,True,percent,instantaneous,robotics,5
 ros.sensor_quality_pct,corpus,float,%,True,percent,instantaneous,robotics,5,"Reported value for sensor quality pct, in %."
 ros.task_completion_rate,corpus,,%,True,percent,instantaneous,robotics,5,Reported value for task completion rate.
 ros.task_id,corpus,integer,,False,,instantaneous,robotics,6,Identifier of the machine.
-ros.task_status,corpus,string,,False,,instantaneous,robotics,6,Reported value for task status.
+ros.task_status,corpus,enum,,False,,instantaneous,robotics,6,Reported value for task status.
 ros.uptime_seconds,corpus,,s,False,time,cumulative,robotics,6,Reported value for uptime seconds.
-ros.wifi_signal_dbm,corpus,,,False,,instantaneous,robotics,6,Reported value for wifi signal dbm.
+ros.wifi_signal_dbm,corpus,,dBm,False,,instantaneous,robotics,6,Reported value for wifi signal dbm.
 sensor_readings.air_pressure,corpus,float,bar,True,pressure,instantaneous,universal,154,Pressure in the machine.
 sensor_readings.air_temperature,corpus,float,C,True,temperature,instantaneous,universal,80,Temperature of the machine.
 sensor_readings.ambient_temp,corpus,,C,True,temperature,instantaneous,universal,44,Temperature of the machine.
-sensor_readings.availability,corpus,enum,,True,percent,instantaneous,universal,145,Reported value for availability.
+sensor_readings.availability,corpus,enum,,False,,instantaneous,universal,145,Reported value for availability.
 sensor_readings.bad_parts,corpus,,,False,,instantaneous,universal,48,Reported value for bad parts.
 sensor_readings.bed_target,corpus,,,False,,setpoint,universal,1,Reported value for bed target.
 sensor_readings.bed_temp,corpus,,C,True,temperature,instantaneous,universal,43,Temperature of the print bed.
@@ -222,7 +222,7 @@ sensor_readings.coolant_temp,corpus,float,C,True,temperature,instantaneous,cnc,2
 sensor_readings.cooling_efficiency,corpus,float,%,True,percent,instantaneous,universal,80,Efficiency of the machine.
 sensor_readings.cooling_power,corpus,float,kW,True,power,instantaneous,universal,80,Power draw of electrical power.
 sensor_readings.core_speed_rpm,corpus,float,rpm,True,rotational,instantaneous,universal,157,"Speed of the machine, in rpm."
-sensor_readings.cycle_time,corpus,float,h,True,time,instantaneous,universal,154,Reported value for cycle time.
+sensor_readings.cycle_time,corpus,float,s,True,time,instantaneous,universal,154,Reported value for cycle time.
 sensor_readings.digital_input,corpus,boolean,,False,,instantaneous,universal,103,Reported value for digital input.
 sensor_readings.digital_output,corpus,boolean,,False,,instantaneous,universal,97,Reported value for digital output.
 sensor_readings.drive_temp,corpus,,C,True,temperature,instantaneous,universal,29,Temperature of the machine.
@@ -259,7 +259,7 @@ sensor_readings.register_value,corpus,float,,False,,instantaneous,universal,102,
 sensor_readings.reject_parts,corpus,integer,,False,,instantaneous,universal,146,Reported value for reject parts.
 sensor_readings.rotate,corpus,float,rpm,True,rotational,instantaneous,universal,80,Reported value for rotate.
 sensor_readings.speed_override,corpus,integer,%,True,percent,setpoint,universal,145,Speed of the machine.
-sensor_readings.tcp_speed,corpus,float,mm/min,True,linear_speed,instantaneous,robotics,152,Speed of the robot tool centre point.
+sensor_readings.tcp_speed,corpus,float,mm/s,True,linear_speed,instantaneous,robotics,152,Speed of the robot tool centre point.
 sensor_readings.temperature_1,corpus,float,C,True,temperature,instantaneous,universal,80,Temperature of the machine.
 sensor_readings.temperature_2,corpus,float,C,True,temperature,instantaneous,universal,80,Temperature of the machine.
 sensor_readings.temperature_3,corpus,float,C,True,temperature,instantaneous,universal,80,Temperature of the machine.
@@ -295,7 +295,7 @@ spindle_temperature,corpus,,,False,,instantaneous,cnc,8,Temperature of the spind
 spindle_voltage,corpus,,,False,,instantaneous,cnc,7,Voltage at the spindle.
 timestamp,corpus,string,,False,,instantaneous,universal,122,Reported value for timestamp.
 tool_condition,corpus,,,False,,instantaneous,cnc,7,Reported value for tool condition.
-tool_id,corpus,string,,False,,instantaneous,cnc,164,Identifier of the active tool.
+tool_id,corpus,string,,False,,instantaneous,cnc,164,"Number of the tool currently in the spindle (the active T number / tool pocket), e.g. Haas Tool_num, FANUC #4120 (modal T), MTConnect tool number. An identifier, not a quantity. Not a serialized tool-asset ID (a specific physical tool tracked across machines). Survivor of the retired names tool_number and active_tool_id."
 tool_life_remaining,corpus,,,False,,cumulative,cnc,48,Reported value for tool life remaining.
 tool_life_used,corpus,,%,True,percent,cumulative,cnc,37,Reported value for tool life used.
 tool_number,corpus,,,False,,instantaneous,cnc,7,Reported value for tool number.
@@ -307,10 +307,10 @@ vehicle.ambient.air_temp,corpus,,,False,,instantaneous,vehicle,12,Temperature of
 vehicle.ambient.barometric_pressure,corpus,,bar,True,pressure,instantaneous,vehicle,6,Pressure in the vehicle.
 vehicle.autonomy_level,corpus,,,False,,instantaneous,vehicle,5,Fill level of the vehicle.
 vehicle.battery_soc_pct,corpus,float,%,True,percent,instantaneous,vehicle,6,"Reported value for battery soc pct, in %."
-vehicle.battery_temp_c,corpus,float,degC,True,temperature,instantaneous,vehicle,5,"Temperature of the vehicle, in degC."
-vehicle.brake.air_pressure,corpus,,,False,,instantaneous,vehicle,5,Pressure in the vehicle.
-vehicle.brake.primary_air_pressure,corpus,,,False,,instantaneous,vehicle,7,Pressure in the vehicle.
-vehicle.brake.secondary_air_pressure,corpus,,,False,,instantaneous,vehicle,5,Pressure in the vehicle.
+vehicle.battery_temp_c,corpus,float,C,True,temperature,instantaneous,vehicle,5,"Temperature of the vehicle, in degC."
+vehicle.brake.air_pressure,corpus,,bar,True,pressure,instantaneous,vehicle,5,Pressure in the vehicle.
+vehicle.brake.primary_air_pressure,corpus,,bar,True,pressure,instantaneous,vehicle,7,Pressure in the vehicle.
+vehicle.brake.secondary_air_pressure,corpus,,bar,True,pressure,instantaneous,vehicle,5,Pressure in the vehicle.
 vehicle.brake_pressure_pct,corpus,float,%,True,percent,instantaneous,vehicle,5,"Pressure in the vehicle, in %."
 vehicle.camera_fps,corpus,,,False,,instantaneous,vehicle,5,Reported value for camera fps.
 vehicle.dtc_code,corpus,string,,False,,instantaneous,vehicle,6,Code reported by the vehicle.
@@ -320,14 +320,14 @@ vehicle.engine.demand_torque_pct,corpus,float,%,True,percent,instantaneous,vehic
 vehicle.engine.exhaust_gas_temp,corpus,,,False,,instantaneous,vehicle,6,Temperature of the vehicle.
 vehicle.engine.fuel_rail_pressure,corpus,,bar,True,pressure,instantaneous,vehicle,6,Pressure in the vehicle.
 vehicle.engine.fuel_rate,corpus,,,False,,instantaneous,vehicle,6,Reported value for fuel rate.
-vehicle.engine.intake_manifold_pressure,corpus,,,False,,instantaneous,vehicle,7,Pressure in the vehicle.
+vehicle.engine.intake_manifold_pressure,corpus,,bar,True,pressure,instantaneous,vehicle,7,Pressure in the vehicle.
 vehicle.engine.intake_manifold_temp,corpus,,,False,,instantaneous,vehicle,7,Temperature of the vehicle.
 vehicle.engine.load,corpus,,%,True,percent,instantaneous,vehicle,6,Load on the vehicle.
 vehicle.engine.oil_pressure,corpus,,bar,True,pressure,instantaneous,vehicle,7,Pressure in the lubrication system.
 vehicle.engine.oil_temp,corpus,,,False,,instantaneous,vehicle,7,Temperature of the lubrication system.
 vehicle.engine.throttle_position,corpus,,%,True,percent,instantaneous,vehicle,6,Position of the vehicle.
 vehicle.engine_rpm,corpus,float,rpm,True,rotational,instantaneous,vehicle,6,"Reported value for engine rpm, in rpm."
-vehicle.engine_temp_c,corpus,float,degC,True,temperature,instantaneous,vehicle,5,"Temperature of the vehicle, in degC."
+vehicle.engine_temp_c,corpus,float,C,True,temperature,instantaneous,vehicle,5,"Temperature of the vehicle, in degC."
 vehicle.fuel_level_pct,corpus,float,%,True,percent,instantaneous,vehicle,5,"Fill level of the vehicle, in %."
 vehicle.gps_altitude_m,corpus,float,m,False,,instantaneous,vehicle,6,"Reported value for gps altitude m, in m."
 vehicle.gps_latitude,corpus,,,False,,instantaneous,vehicle,5,Reported value for gps latitude.
@@ -368,9 +368,9 @@ workholding_pressure,corpus,,bar,True,pressure,instantaneous,cnc,7,Pressure in t
 ac_current_phase_a,vocabulary,,A,True,current,instantaneous,,0,
 ac_current_phase_b,vocabulary,,A,True,current,instantaneous,,0,
 ac_current_phase_c,vocabulary,,A,True,current,instantaneous,,0,
-ac_voltage_ll_ab,vocabulary,,,False,,instantaneous,,0,
-ac_voltage_ll_bc,vocabulary,,,False,,instantaneous,,0,
-ac_voltage_ll_ca,vocabulary,,,False,,instantaneous,,0,
+ac_voltage_ll_ab,vocabulary,,V,False,voltage,instantaneous,,0,
+ac_voltage_ll_bc,vocabulary,,V,False,voltage,instantaneous,,0,
+ac_voltage_ll_ca,vocabulary,,V,False,voltage,instantaneous,,0,
 ac_voltage_phase_a,vocabulary,,V,True,voltage,instantaneous,,0,
 ac_voltage_phase_b,vocabulary,,V,True,voltage,instantaneous,,0,
 ac_voltage_phase_c,vocabulary,,V,True,voltage,instantaneous,,0,
@@ -387,13 +387,13 @@ alarm_high_c,vocabulary,,C,True,temperature,instantaneous,,0,
 alarm_label,vocabulary,,,False,,instantaneous,,0,
 alarm_low_c,vocabulary,,C,True,temperature,instantaneous,,0,
 altitude_m,vocabulary,,m,False,length,instantaneous,,0,
-ambient_temperature_c,vocabulary,,C,True,temperature,instantaneous,energy,0,Outdoor ambient air temperature. ADDED: no requested field holds the weather station's ambient reading.
+ambient_temperature_c,vocabulary,,C,True,temperature,instantaneous,energy,0,Outdoor ambient air temperature.
 apparent_power_kva,vocabulary,,kVA,True,apparent_power,instantaneous,,0,
 auto_mode_active,vocabulary,,,False,,instantaneous,,0,
 availability_state,vocabulary,,,False,,instantaneous,,0,
 batch_volume_liters,vocabulary,,,False,,instantaneous,,0,
-battery_capacity_kwh,vocabulary,,kWh,True,energy,instantaneous,energy,0,"Battery nameplate usable capacity. ADDED: Pack_Energy_Wh is a rating, not cumulative production; mapping it to energy_delivered_kwh would be a category error."
-battery_cell_temp_max_c,vocabulary,,C,True,temperature,instantaneous,energy,0,Hottest cell temperature in the pack. ADDED: the Tesla BESS reports Cell_Temp_Max and no requested field holds it.
+battery_capacity_kwh,vocabulary,,kWh,True,energy,instantaneous,energy,0,Battery nameplate usable capacity.
+battery_cell_temp_max_c,vocabulary,,C,True,temperature,instantaneous,energy,0,Hottest cell temperature in the pack.
 battery_current_a,vocabulary,,A,True,current,instantaneous,,0,
 battery_current_ca,vocabulary,,,False,,instantaneous,,0,
 battery_remaining_pct,vocabulary,,%,True,percent,instantaneous,,0,
@@ -404,13 +404,13 @@ battery_voltage_mv,vocabulary,,,False,,instantaneous,,0,
 battery_voltage_v,vocabulary,,V,True,voltage,instantaneous,,0,
 bearing_drive_end_temperature_c,vocabulary,,C,True,temperature,instantaneous,,0,
 bearing_non_drive_end_temperature_c,vocabulary,,C,True,temperature,instantaneous,,0,
-belt_speed_mpm,vocabulary,,,False,,instantaneous,,0,
+belt_speed_mpm,vocabulary,,m/min,False,linear_speed,instantaneous,,0,
 brake_pressure_psi,vocabulary,,psi,False,pressure,instantaneous,,0,
 brake_temperature_c,vocabulary,,C,True,temperature,instantaneous,,0,
 bucket_fill_pct,vocabulary,,%,True,percent,instantaneous,,0,
 cap_torque_nm,vocabulary,,Nm,True,torque,instantaneous,,0,
 chamber_pressure_mbar,vocabulary,,mbar,False,pressure,instantaneous,,0,
-charge_cycles,vocabulary,,,False,,cumulative,energy,0,Lifetime battery equivalent full cycles.
+charge_cycles,vocabulary,,cycles,False,,cumulative,energy,0,Lifetime battery equivalent full cycles.
 charge_rate_kw,vocabulary,,kW,True,power,instantaneous,energy,0,Battery charge power.
 chassis_temperature_c,vocabulary,,C,True,temperature,instantaneous,,0,
 chilled_water_return_temp_c,vocabulary,,C,True,temperature,instantaneous,,0,
@@ -418,13 +418,12 @@ chilled_water_supply_temp_c,vocabulary,,C,True,temperature,instantaneous,,0,
 chilled_water_temperature_c,vocabulary,,C,True,temperature,instantaneous,,0,
 chiller_efficiency_kw_ton,vocabulary,,,False,,instantaneous,,0,
 chiller_status,vocabulary,,,False,,instantaneous,,0,
-cip_conductivity_ms,vocabulary,,ms,False,time,instantaneous,,0,
 cip_flow_lpm,vocabulary,,,False,,instantaneous,,0,
 cip_pressure_bar,vocabulary,,bar,True,pressure,instantaneous,,0,
 cip_temperature_c,vocabulary,,C,True,temperature,instantaneous,,0,
 climb_rate_m_s,vocabulary,,m/s,False,linear_speed,instantaneous,,0,
 co2_concentration_pct,vocabulary,,%,True,percent,instantaneous,,0,
-co2_ppm,vocabulary,,,False,,instantaneous,,0,
+co2_ppm,vocabulary,,ppm,False,concentration,instantaneous,,0,
 cold_storage_temperature_c,vocabulary,,C,True,temperature,instantaneous,,0,
 column_bottom_temperature_c,vocabulary,,C,True,temperature,instantaneous,,0,
 column_pressure_bar,vocabulary,,bar,True,pressure,instantaneous,,0,
@@ -539,7 +538,7 @@ jacket_temperature_c,vocabulary,,C,True,temperature,instantaneous,,0,
 joint_effort_0_nm,vocabulary,,Nm,True,torque,instantaneous,,0,
 joint_position_0_rad,vocabulary,,,False,,instantaneous,,0,
 joint_speed_rpm,vocabulary,,rpm,True,rotational,instantaneous,,0,
-joint_velocity_0_rad_s,vocabulary,,s,False,time,instantaneous,,0,
+joint_velocity_0_rad_s,vocabulary,,rad/s,True,angular_velocity,instantaneous,,0,
 label_speed_bpm,vocabulary,,,False,,instantaneous,,0,
 line_current_a,vocabulary,,A,True,current,instantaneous,energy,0,AC line current.
 line_voltage_v,vocabulary,,V,True,voltage,instantaneous,energy,0,Line-to-line AC voltage.
@@ -563,7 +562,7 @@ network_tx_bytes,vocabulary,,,False,,instantaneous,,0,
 npsh_available_m,vocabulary,,,False,,instantaneous,,0,
 npsh_required_m,vocabulary,,,False,,instantaneous,,0,
 occupancy_state,vocabulary,,,False,,instantaneous,,0,
-odometer_km,vocabulary,,,False,,cumulative,,0,
+odometer_km,vocabulary,,km,False,length,cumulative,,0,
 oil_pressure,vocabulary,,,False,,instantaneous,,0,
 oil_pressure_bar,vocabulary,,bar,True,pressure,instantaneous,,0,
 oil_pressure_psi,vocabulary,,psi,False,pressure,instantaneous,,0,
@@ -578,7 +577,7 @@ oven_temperature_c,vocabulary,,C,True,temperature,instantaneous,,0,
 panel_temperature_c,vocabulary,,C,True,temperature,instantaneous,energy,0,PV module back-surface temperature.
 pasteurizer_flow_lpm,vocabulary,,,False,,instantaneous,,0,
 pasteurizer_temperature_c,vocabulary,,C,True,temperature,instantaneous,,0,
-payload_tonnes,vocabulary,,,False,,instantaneous,,0,
+payload_tonnes,vocabulary,,tonne,False,mass,instantaneous,,0,
 pdu_load_pct,vocabulary,,%,True,percent,instantaneous,,0,
 pdu_outlet_current_a,vocabulary,,A,True,current,instantaneous,,0,
 peak_demand_kw,vocabulary,,kW,True,power,instantaneous,energy,0,Peak demand over the billing interval.
@@ -612,7 +611,7 @@ reactor_temperature_c,vocabulary,,C,True,temperature,instantaneous,,0,
 reboiler_duty_kw,vocabulary,,kW,True,power,instantaneous,,0,
 reflux_ratio,vocabulary,,,False,,instantaneous,,0,
 reject_count,vocabulary,,,False,,cumulative,,0,
-relative_humidity_pct,vocabulary,,%,True,percent,instantaneous,universal,0,Relative humidity. Present in the corpus dictionary and targeted by the carrier and generic_iot packs but absent from the registry until now.
+relative_humidity_pct,vocabulary,,%,True,percent,instantaneous,universal,0,Relative humidity.
 relay_state,vocabulary,,,False,,instantaneous,,0,
 retarder_temperature_c,vocabulary,,C,True,temperature,instantaneous,,0,
 return_air_flow_cfm,vocabulary,,,False,,instantaneous,,0,
@@ -686,10 +685,360 @@ vibration_drive_end_axial_mm_s,vocabulary,,mm/s,False,linear_speed,instantaneous
 vibration_drive_end_radial_mm_s,vocabulary,,mm/s,False,linear_speed,instantaneous,,0,
 vibration_non_drive_end_axial_mm_s,vocabulary,,mm/s,False,linear_speed,instantaneous,,0,
 vibration_non_drive_end_radial_mm_s,vocabulary,,mm/s,False,linear_speed,instantaneous,,0,
-vibration_rms,vocabulary,,,False,,instantaneous,,0,
+vibration_rms,vocabulary,,mm/s,False,vibration_velocity,instantaneous,,0,
 vibration_rms_mm_s,vocabulary,,mm/s,False,linear_speed,instantaneous,,0,
 viscosity_cp,vocabulary,,,False,,instantaneous,,0,
 wind_speed_m_s,vocabulary,,m/s,True,linear_speed,instantaneous,energy,0,Wind speed. WMO convention is m/s.
 yaw_rad,vocabulary,,,False,,instantaneous,,0,
 zone_co2_ppm,vocabulary,,,False,,instantaneous,,0,
 zone_temp_c,vocabulary,,C,True,temperature,instantaneous,,0,
+aeration_do_mg_l,vocabulary,,mg/L,True,concentration,instantaneous,,0,
+alternator_current_a,vocabulary,float,A,True,current,instantaneous,fleet,0,Alternator output current.
+alternator_voltage,vocabulary,float,V,True,voltage,instantaneous,fleet,0,Alternator output voltage.
+alum_dose_mg_l,vocabulary,,mg/L,True,concentration,instantaneous,,0,
+ambient_temp_c,vocabulary,float,C,True,temperature,instantaneous,fleet,0,Ambient air temperature. SPN 171.
+ambient_temperature,vocabulary,float,C,False,temperature,instantaneous,universal,0,
+ammonia_mg_l,vocabulary,,mg/L,True,concentration,instantaneous,,0,
+ammonium_mg_l,vocabulary,,mg/L,True,concentration,instantaneous,,0,
+amr.battery.charge_current_a,vocabulary,,A,True,current,instantaneous,amr,0,Charger current into the pack. Positive when charging.
+amr.battery.temperature_c,vocabulary,,C,True,temperature,instantaneous,amr,0,Battery pack temperature.
+amr.battery.time_remaining_s,vocabulary,,s,True,time,instantaneous,amr,0,Estimated battery runtime remaining.
+amr.charge_time_s,vocabulary,,s,True,time,instantaneous,amr,0,Time spent charging.
+amr.distance_to_target_m,vocabulary,,m,True,length,instantaneous,amr,0,Remaining distance to the current target.
+amr.docking_state,vocabulary,string,,True,,instantaneous,amr,0,Charger docking state.
+amr.duty_cycles,vocabulary,int,,True,,instantaneous,amr,0,Robot duty cycles. NOT battery charge cycles -- see charge_cycles.
+amr.error_code,vocabulary,string,,True,,instantaneous,amr,0,Vendor error code.
+amr.error_count,vocabulary,int,,True,,instantaneous,amr,0,Active error count.
+amr.idle_time_s,vocabulary,,s,True,time,instantaneous,amr,0,Time spent idle.
+amr.lift_height_mm,vocabulary,,mm,True,length,instantaneous,amr,0,Lift / mast height.
+amr.mission_id,vocabulary,string,,True,,instantaneous,amr,0,Current mission identifier.
+amr.navigation_state,vocabulary,string,,True,,instantaneous,amr,0,Navigation stack state.
+amr.obstacle_detected,vocabulary,bool,,True,,instantaneous,amr,0,Obstacle present in path.
+amr.odometer_m,vocabulary,,m,True,length,instantaneous,amr,0,Lifetime distance travelled.
+amr.picks_completed,vocabulary,int,,True,,instantaneous,amr,0,Pick operations completed.
+amr.robot_state,vocabulary,string,,True,,instantaneous,amr,0,Overall robot state.
+amr.safety_stop_active,vocabulary,bool,,True,,instantaneous,amr,0,Safety stop asserted.
+amr.tasks_completed,vocabulary,int,,True,,instantaneous,amr,0,Transport tasks completed.
+apparent_power_va,vocabulary,,VA,True,power,instantaneous,energy,0,Total AC apparent power in volt-amperes. Apparent power is not active power: S = sqrt(P^2 + Q^2).
+arc_fault_detected,vocabulary,enum,,False,,instantaneous,energy,0,"Series/parallel arc fault detected (AFCI, PV arc-fault detector, SunSpec ARC_DETECTION)."
+arc_flash_detected,vocabulary,enum,,False,,instantaneous,energy,0,Arc-flash event detected by a relay or incident-energy monitor (NFPA 70E terminology).
+backwash_duration_min,vocabulary,,min,False,time,instantaneous,,0,
+backwash_flow_m3_h,vocabulary,,m3/h,False,flow,instantaneous,,0,
+backwash_status,vocabulary,,,False,,instantaneous,,0,
+barometric_pressure_kpa,vocabulary,float,kPa,True,pressure,instantaneous,fleet,0,Barometric pressure. SPN 108.
+basin_level_m,vocabulary,,m,False,length,instantaneous,,0,
+bearing_temperature,vocabulary,float,C,False,temperature,instantaneous,universal,0,
+bed_adhesion_score,vocabulary,float,,False,,instantaneous,additive,0,
+bed_power_pct,vocabulary,float,%,False,percent,instantaneous,additive,0,
+bed_target_temperature_c,vocabulary,float,C,False,temperature,instantaneous,additive,0,
+bed_temperature_c,vocabulary,float,C,False,temperature,instantaneous,additive,0,
+blower_airflow_m3_h,vocabulary,,m3/h,False,flow,instantaneous,,0,
+blower_current_a,vocabulary,,A,True,current,instantaneous,,0,
+blower_discharge_temp_c,vocabulary,,C,True,temperature,instantaneous,,0,
+blower_oil_temp_c,vocabulary,,C,True,temperature,instantaneous,,0,
+blower_pressure_kpa,vocabulary,,kPa,False,pressure,instantaneous,,0,
+blower_runtime_hours,vocabulary,,h,True,time,cumulative,,0,
+blower_speed_rpm,vocabulary,,rpm,True,rotational,instantaneous,,0,
+blower_vfd_speed_pct,vocabulary,,%,True,percent,instantaneous,,0,
+blower_vibration_mm_s,vocabulary,,mm/s,False,linear_speed,instantaneous,,0,
+bod_mg_l,vocabulary,,mg/L,True,concentration,instantaneous,,0,
+boom_angle_deg,vocabulary,float,deg,True,angle,instantaneous,fleet,0,Boom angle.
+booster_chlorine_mg_l,vocabulary,,mg/L,True,concentration,instantaneous,,0,
+brake_air_pressure_kpa,vocabulary,float,kPa,True,pressure,instantaneous,fleet,0,Service brake air pressure. SPN 117/118.
+breaker_state,vocabulary,enum,,False,,instantaneous,energy,0,Circuit-breaker position.
+breaker_trip_count,vocabulary,int,,False,,instantaneous,energy,0,"Cumulative breaker trip operations. A counter, so it is monotonic and a decrease means a reset or a replacement, not a negative trip."
+bucket_angle_deg,vocabulary,float,deg,True,angle,instantaneous,fleet,0,Bucket angle.
+cdu_flow_rate_lpm,vocabulary,,L/min,True,volumetric_flow_rate,instantaneous,data_center,0,Liquid-loop volumetric flow at a coolant distribution unit.
+cdu_liquid_temperature_c,vocabulary,,C,True,temperature,instantaneous,data_center,0,Liquid-loop temperature at a coolant distribution unit.
+cdu_return_temp_c,vocabulary,,C,True,temperature,instantaneous,data_center,0,Liquid-loop RETURN temperature coming back to a coolant distribution unit from the racks.
+cdu_supply_temp_c,vocabulary,,C,True,temperature,instantaneous,data_center,0,Liquid-loop SUPPLY temperature leaving a coolant distribution unit toward the racks.
+chamber_temperature_c,vocabulary,float,C,False,temperature,instantaneous,additive,0,
+chemical_feed_rate_mg_l,vocabulary,,mg/L,True,concentration,instantaneous,,0,
+chlorine_residual_mg_l,vocabulary,,mg/L,True,concentration,instantaneous,,0,
+cip_conductivity_ms_cm,vocabulary,,mS/cm,False,conductivity,instantaneous,,0,
+clearwell_level_m,vocabulary,,m,False,length,instantaneous,,0,
+coagulant_dose_mg_l,vocabulary,,mg/L,True,concentration,instantaneous,,0,
+cod_mg_l,vocabulary,,mg/L,True,concentration,instantaneous,,0,
+color_cu,vocabulary,,CU,True,color,instantaneous,,0,
+conductivity_us_cm,vocabulary,,uS/cm,True,conductivity,instantaneous,,0,
+contact_time_min,vocabulary,,min,False,time,instantaneous,,0,
+conveyor.belt_speed,vocabulary,,m/min,True,linear_speed,instantaneous,logistics,0,Belt linear speed.
+conveyor.diverter_state,vocabulary,string,,True,,instantaneous,logistics,0,Diverter 1 state.
+conveyor.diverter_state_2,vocabulary,string,,True,,instantaneous,logistics,0,Diverter 2 state.
+conveyor.jam_detected,vocabulary,bool,,True,,instantaneous,logistics,0,Jam condition present.
+conveyor.package_weight_kg,vocabulary,,kg,True,mass,instantaneous,logistics,0,Weighed package mass.
+conveyor.reject_count,vocabulary,int,,True,,instantaneous,logistics,0,Rejected package count.
+conveyor.scanner_read_rate_pct,vocabulary,,%,True,percent,instantaneous,logistics,0,Barcode scanner read rate.
+conveyor.throughput_per_hour,vocabulary,int,,True,,instantaneous,logistics,0,Packages per hour.
+conveyor.throughput_per_minute,vocabulary,int,,True,,instantaneous,logistics,0,Packages per minute.
+conveyor.total_throughput,vocabulary,int,,True,,instantaneous,logistics,0,Lifetime package count.
+conveyor.zone_1_occupied,vocabulary,bool,,True,,instantaneous,logistics,0,Zone 1 occupancy.
+conveyor.zone_2_occupied,vocabulary,bool,,True,,instantaneous,logistics,0,Zone 2 occupancy.
+conveyor.zone_occupied,vocabulary,bool,,True,,instantaneous,logistics,0,Zone occupancy.
+conveyor_speed_m_s,vocabulary,,m/s,True,linear_speed,instantaneous,universal,0,Conveyor linear speed.
+coolant_temperature,vocabulary,float,C,False,temperature,instantaneous,universal,0,
+cooling_load_kw,vocabulary,,kW,True,power,instantaneous,data_center,0,"Thermal load the cooling plant removes, in kW (not the electrical power it draws)."
+cruise_control_active,vocabulary,bool,,True,,instantaneous,fleet,0,Cruise control active. SPN 595.
+cruise_control_set_km_h,vocabulary,float,kph,True,vehicle_speed,instantaneous,fleet,0,Cruise control set speed. SPN 86.
+ct_value_mg_min_l,vocabulary,,mg.min/L,True,ct,instantaneous,,0,
+dc_power_w,vocabulary,,W,True,power,instantaneous,energy,0,DC input power. Not inverter AC output — the difference between them is conversion loss.
+def_level_pct,vocabulary,float,%,True,percent,instantaneous,fleet,0,Diesel exhaust fluid level. SPN 1761.
+diffuser_pressure_kpa,vocabulary,,kPa,False,pressure,instantaneous,,0,
+digester_temp_c,vocabulary,,C,True,temperature,instantaneous,,0,
+discharge_pressure_kpa,vocabulary,,kPa,True,pressure,instantaneous,universal,0,Pump discharge pressure.
+dissolved_oxygen_mg_l,vocabulary,,mg/L,True,concentration,instantaneous,,0,
+distribution_pressure_kpa,vocabulary,,kPa,False,pressure,instantaneous,,0,
+dpf_inlet_temp_c,vocabulary,float,C,True,temperature,instantaneous,fleet,0,DPF inlet temperature.
+dpf_outlet_temp_c,vocabulary,float,C,True,temperature,instantaneous,fleet,0,DPF outlet temperature.
+dpf_regen_state,vocabulary,string,,True,,instantaneous,fleet,0,Particulate filter regeneration state. SPN 3751.
+effluent_flow_m3_h,vocabulary,,m3/h,False,flow,instantaneous,,0,
+effluent_ph,vocabulary,,,False,,instantaneous,water,0,pH at the plant outlet (effluent / finished sample point).
+effluent_turbidity_ntu,vocabulary,,NTU,True,turbidity,instantaneous,water,0,Turbidity at the plant outlet (effluent / finished sample point).
+engine_coolant_temp_c,vocabulary,float,C,True,temperature,instantaneous,fleet,0,Engine coolant temperature. SPN 110.
+engine_hours,vocabulary,float,h,True,time,instantaneous,fleet,0,"Total engine running hours. SPN 247. NOT idle hours -- see idle_hours; collapsing the two reported a 14,203-hour truck as 2,400."
+engine_oil_pressure_kpa,vocabulary,float,kPa,True,pressure,instantaneous,fleet,0,Engine oil pressure. SPN 100.
+engine_oil_temp_c,vocabulary,float,C,True,temperature,instantaneous,fleet,0,Engine oil temperature. SPN 175.
+exhaust_temp_c,vocabulary,float,C,True,temperature,instantaneous,fleet,0,Exhaust gas temperature. SPN 173.
+extruder_position_mm,vocabulary,float,mm,False,length,instantaneous,additive,0,
+ferric_dose_mg_l,vocabulary,,mg/L,True,concentration,instantaneous,,0,
+filament_diameter_mm,vocabulary,float,mm,False,length,instantaneous,additive,0,
+filament_flow_rate,vocabulary,float,,False,mass_flow,instantaneous,additive,0,
+filter_flow_m3_h,vocabulary,,m3/h,False,flow,instantaneous,,0,
+filter_head_loss_m,vocabulary,,m,False,length,instantaneous,,0,
+filter_runtime_hours,vocabulary,,h,True,time,cumulative,,0,
+flow_rate_lpm,vocabulary,,L/min,True,volumetric_flow_rate,instantaneous,universal,0,Volumetric flow rate.
+flow_rate_m3_h,vocabulary,,m3/h,False,flow,instantaneous,,0,
+free_chlorine_mg_l,vocabulary,,mg/L,True,concentration,instantaneous,,0,
+fuel_rate_lph,vocabulary,float,L/h,True,flow,instantaneous,fleet,0,Instantaneous fuel rate. SPN 183.
+fuel_temp_c,vocabulary,float,C,True,temperature,instantaneous,fleet,0,Fuel temperature. SPN 174.
+gearbox_temperature,vocabulary,float,C,False,temperature,instantaneous,universal,0,
+geothermal.brine.flow_m3_h,vocabulary,float,m3/h,True,flow,instantaneous,geothermal,0,Produced brine volumetric flow. GPM tags convert in.
+geothermal.brine.temperature_c,vocabulary,float,C,True,temperature,instantaneous,geothermal,0,"Separated brine temperature. Same ceiling as downhole, same reason."
+geothermal.casing.pressure_bar,vocabulary,float,bar,True,pressure,instantaneous,geothermal,0,Casing / annulus pressure. A well-integrity signal; cannot be negative.
+geothermal.condensing.pressure_bar,vocabulary,float,bar,True,pressure,instantaneous,geothermal,0,"Condenser pressure, absolute."
+geothermal.condensing.temperature_c,vocabulary,float,C,True,temperature,instantaneous,geothermal,0,Condensate temperature.
+geothermal.cooling.flow_m3_h,vocabulary,float,m3/h,True,flow,instantaneous,geothermal,0,Cooling water flow.
+geothermal.cooling.inlet_temperature_c,vocabulary,float,C,True,temperature,instantaneous,geothermal,0,Cooling water inlet temperature.
+geothermal.cooling.outlet_temperature_c,vocabulary,float,C,True,temperature,instantaneous,geothermal,0,Cooling water outlet temperature.
+geothermal.downhole.pressure_bar,vocabulary,float,bar,True,pressure,instantaneous,geothermal,0,Downhole (reservoir) pressure. Imperial psi/psig tags convert in.
+geothermal.downhole.temperature_c,vocabulary,float,C,True,temperature,instantaneous,geothermal,0,"Reservoir temperature. 374 degC is the critical point of water: above it the fluid is not what the sensor claims to be measuring, so a 450 degC reading is a fault and is refused rather than stored."
+geothermal.esp.intake_pressure_bar,vocabulary,float,bar,True,pressure,instantaneous,geothermal,0,Pump intake pressure.
+geothermal.esp.motor_housing_vibration_mm_s,vocabulary,float,mm/s,True,vibration_velocity,instantaneous,geothermal,0,A tighter bound is not always the safer change.
+geothermal.esp.motor_temperature_c,vocabulary,float,C,True,temperature,instantaneous,geothermal,0,ESP motor winding temperature. degF tags convert in.
+geothermal.esp.motor_voltage_v,vocabulary,float,V,True,voltage,instantaneous,geothermal,0,ESP motor voltage at the wellhead transformer.
+geothermal.esp.outlet_pressure_bar,vocabulary,float,bar,True,pressure,instantaneous,geothermal,0,Pump outlet pressure.
+geothermal.esp.run_state,vocabulary,enum,,False,,instantaneous,geothermal,0,ESP run/stop state.
+geothermal.exchanger.delta_p_bar,vocabulary,float,bar,True,pressure,instantaneous,geothermal,0,Differential pressure across the heat exchanger. Named `delta_p` rather than `differential_pressure` because the latter is a pump-domain token and would make this canonical's domain ambiguous.
+geothermal.injection.pressure_bar,vocabulary,float,bar,True,pressure,instantaneous,geothermal,0,Injection wellhead pressure.
+geothermal.injection.rate_m3_h,vocabulary,float,m3/h,True,flow,instantaneous,geothermal,0,Injection well flow rate. GPM tags convert in; the 0 floor refuses the conventional error codes.
+geothermal.ncg.fraction_pct,vocabulary,float,%,True,percent,instantaneous,geothermal,0,Non-condensable gas fraction. Drives condenser performance and the gas-extraction load.
+geothermal.separator.level_pct,vocabulary,float,%,True,percent,instantaneous,geothermal,0,Separator brine level.
+geothermal.separator.pressure_bar,vocabulary,float,bar,True,pressure,instantaneous,geothermal,0,Separator vessel pressure.
+geothermal.steam.quality_pct,vocabulary,float,%,True,percent,instantaneous,geothermal,0,Steam quality (dryness fraction) at the separator outlet.
+geothermal.turbine.exhaust_pressure_bar,vocabulary,float,bar,True,pressure,instantaneous,geothermal,0,"Turbine exhaust pressure. Absolute, and sub-atmospheric in normal condensing operation, which is why the ceiling is low."
+geothermal.turbine.exhaust_temperature_c,vocabulary,float,C,True,temperature,instantaneous,geothermal,0,Turbine exhaust steam temperature.
+geothermal.turbine.governor_valve_pct,vocabulary,float,%,True,percent,instantaneous,geothermal,0,Governor / throttle valve position. See the pack provenance.
+geothermal.turbine.inlet_pressure_bar,vocabulary,float,bar,True,pressure,instantaneous,geothermal,0,Steam inlet (throttle) pressure. Gauge; barg tags convert in.
+geothermal.turbine.overspeed_trip_armed,vocabulary,enum,,False,,instantaneous,geothermal,0,Overspeed trip armed/reset. The single most consequential discrete on the plant.
+geothermal.turbine.shaft_speed_rpm,vocabulary,float,rpm,True,rotational,instantaneous,geothermal,0,Turbine shaft speed. Every generic rpm field in the registry admits 9999.
+geothermal.wellhead.master_valve_state,vocabulary,enum,,False,,instantaneous,geothermal,0,Wellhead master valve state.
+geothermal.wellhead.pressure_bar,vocabulary,float,bar,True,pressure,instantaneous,geothermal,0,"Surface wellhead pressure. Non-negative by construction, which is what refuses the -999 SCADA offline code; 250 bar covers any producing well."
+gps_altitude_m,vocabulary,float,m,True,length,instantaneous,fleet,0,GPS altitude.
+gps_heading_deg,vocabulary,float,deg,True,angle,instantaneous,fleet,0,GPS heading.
+gps_latitude,vocabulary,float,deg,True,angle,instantaneous,fleet,0,GPS latitude.
+gps_longitude,vocabulary,float,deg,True,angle,instantaneous,fleet,0,GPS longitude.
+ground_fault_current_a,vocabulary,float,A,True,current,instantaneous,energy,0,Residual/earth-leakage current measured by an RCD or ground-fault relay. A wire reading in mA converts into this.
+ground_fault_detected,vocabulary,enum,,False,,instantaneous,energy,0,Ground/earth fault detected.
+headworks_flow_m3_h,vocabulary,,m3/h,False,flow,instantaneous,,0,
+heated_bed_heater_pwm_output,vocabulary,integer,pwm_0_127,False,,instantaneous,additive,0,
+heated_bed_target_temperature_c,vocabulary,float,C,False,temperature,instantaneous,additive,0,
+heated_bed_temperature_c,vocabulary,float,C,False,temperature,instantaneous,additive,0,
+hotend_heater_pwm_output,vocabulary,integer,pwm_0_127,False,,instantaneous,additive,0,
+hotend_power_pct,vocabulary,float,%,False,percent,instantaneous,additive,0,
+hotend_target_temperature_c,vocabulary,float,C,False,temperature,instantaneous,additive,0,
+hotend_temperature_c,vocabulary,float,C,False,temperature,instantaneous,additive,0,
+hydrant_flow_m3_h,vocabulary,,m3/h,False,flow,instantaneous,,0,
+hydraulic_pressure_kpa,vocabulary,float,kPa,True,pressure,instantaneous,fleet,0,Hydraulic pressure.
+hydraulic_temp_c,vocabulary,float,C,True,temperature,instantaneous,fleet,0,Hydraulic oil temperature.
+hydraulic_temperature,vocabulary,float,C,False,temperature,instantaneous,universal,0,
+idle_fuel_used_l,vocabulary,float,L,True,volume,instantaneous,fleet,0,Fuel consumed while idling.
+influent_flow_m3_h,vocabulary,,m3/h,False,flow,instantaneous,,0,
+influent_ph,vocabulary,,,False,,instantaneous,water,0,pH at the plant inlet (raw / influent sample point).
+influent_turbidity_ntu,vocabulary,,NTU,True,turbidity,instantaneous,water,0,Turbidity at the plant inlet (raw / influent sample point).
+insulation_resistance_ohm,vocabulary,float,ohm,True,resistance,instantaneous,energy,0,"Insulation resistance to ground (Riso). A PV string's pre-charge Riso check is the measurement that precedes a ground fault; a megger or inverter reports megohms, which convert into this."
+intake_manifold_temp_c,vocabulary,float,C,True,temperature,instantaneous,fleet,0,Intake manifold temperature. SPN 105.
+intercooler_temp_c,vocabulary,float,C,True,temperature,instantaneous,fleet,0,Charge air cooler temperature. SPN 52.
+inverter_ac_frequency_hz,vocabulary,,Hz,True,rotational,instantaneous,energy,0,AC frequency at an inverter's terminals; grid_frequency_hz is the point of interconnection.
+inverter_event_flags_2,vocabulary,,,True,,instantaneous,energy,0,Second inverter event bitfield (SunSpec Evt2).
+inverter_event_flags_vendor,vocabulary,,,True,,instantaneous,energy,0,Vendor-defined inverter event bitfield (SunSpec EvtVnd1..4).
+inverter_heatsink_temp_c,vocabulary,,C,True,temperature,instantaneous,energy,0,Inverter heatsink temperature (SunSpec TmpSnk). Distinct from cabinet temperature: the heatsink runs hotter and is the thermal-derate trigger.
+inverter_other_temp_c,vocabulary,,C,True,temperature,instantaneous,energy,0,Vendor-defined auxiliary temperature (SunSpec TmpOt).
+inverter_state_vendor,vocabulary,,,False,,instantaneous,energy,0,Vendor-defined inverter operating state (SunSpec StVnd). Not the standard St enum — the same integer means different things per vendor.
+inverter_transformer_temp_c,vocabulary,,C,True,temperature,instantaneous,energy,0,Inverter transformer temperature (SunSpec TmpTrns).
+it_load_kw,vocabulary,,kW,True,power,instantaneous,data_center,0,"Electrical power drawn by IT equipment (servers, storage, network)."
+layer_height_mm,vocabulary,float,mm,False,length,instantaneous,additive,0,
+leak_rate_m3_h,vocabulary,,m3/h,False,flow,instantaneous,,0,
+lift_height_m,vocabulary,float,m,True,length,instantaneous,fleet,0,Lift / platform height.
+lift_station_level_m,vocabulary,,m,False,length,instantaneous,,0,
+lime_dose_mg_l,vocabulary,,mg/L,True,concentration,instantaneous,,0,
+lockout_tagout_active,vocabulary,enum,,False,,instantaneous,energy,0,Lockout/tagout asserted on this asset (OSHA 1910.147). An energised command while this is asserted is the condition the standard exists to prevent.
+main_break_count,vocabulary,,,False,,cumulative,,0,
+mlss_mg_l,vocabulary,,mg/L,True,concentration,instantaneous,,0,
+mlvss_mg_l,vocabulary,,mg/L,True,concentration,instantaneous,,0,
+motor_current_a,vocabulary,,A,True,electric_current,instantaneous,universal,0,Current drawn by a motor.
+motor_speed_rpm,vocabulary,,rpm,True,rotational_speed,instantaneous,universal,0,Motor shaft rotational speed.
+motor_temperature,vocabulary,float,C,False,temperature,instantaneous,universal,0,
+motors.drive.current_a,vocabulary,,A,True,current,instantaneous,universal,0,"Motor current, drive position."
+motors.drive.speed_rpm,vocabulary,,rpm,True,rotational,instantaneous,universal,0,"Motor speed, drive position."
+motors.drive.temperature,vocabulary,,C,True,temperature,instantaneous,universal,0,"Motor temperature, drive position. The position is part of the field name on purpose: a hot motor is only actionable if you know which one."
+motors.fl.current_a,vocabulary,,A,True,current,instantaneous,universal,0,"Motor current, fl position."
+motors.fl.speed_rpm,vocabulary,,rpm,True,rotational,instantaneous,universal,0,"Motor speed, fl position."
+motors.fl.temperature,vocabulary,,C,True,temperature,instantaneous,universal,0,"Motor temperature, fl position. The position is part of the field name on purpose: a hot motor is only actionable if you know which one."
+motors.fr.current_a,vocabulary,,A,True,current,instantaneous,universal,0,"Motor current, fr position."
+motors.fr.speed_rpm,vocabulary,,rpm,True,rotational,instantaneous,universal,0,"Motor speed, fr position."
+motors.fr.temperature,vocabulary,,C,True,temperature,instantaneous,universal,0,"Motor temperature, fr position. The position is part of the field name on purpose: a hot motor is only actionable if you know which one."
+motors.left.current_a,vocabulary,,A,True,current,instantaneous,universal,0,"Motor current, left position."
+motors.left.speed_rpm,vocabulary,,rpm,True,rotational,instantaneous,universal,0,"Motor speed, left position."
+motors.left.temperature,vocabulary,,C,True,temperature,instantaneous,universal,0,"Motor temperature, left position. The position is part of the field name on purpose: a hot motor is only actionable if you know which one."
+motors.lift.current_a,vocabulary,,A,True,current,instantaneous,universal,0,"Motor current, lift position."
+motors.lift.speed_rpm,vocabulary,,rpm,True,rotational,instantaneous,universal,0,"Motor speed, lift position."
+motors.lift.temperature,vocabulary,,C,True,temperature,instantaneous,universal,0,"Motor temperature, lift position. The position is part of the field name on purpose: a hot motor is only actionable if you know which one."
+motors.right.current_a,vocabulary,,A,True,current,instantaneous,universal,0,"Motor current, right position."
+motors.right.speed_rpm,vocabulary,,rpm,True,rotational,instantaneous,universal,0,"Motor speed, right position."
+motors.right.temperature,vocabulary,,C,True,temperature,instantaneous,universal,0,"Motor temperature, right position. The position is part of the field name on purpose: a hot motor is only actionable if you know which one."
+motors.rl.current_a,vocabulary,,A,True,current,instantaneous,universal,0,"Motor current, rl position."
+motors.rl.speed_rpm,vocabulary,,rpm,True,rotational,instantaneous,universal,0,"Motor speed, rl position."
+motors.rl.temperature,vocabulary,,C,True,temperature,instantaneous,universal,0,"Motor temperature, rl position. The position is part of the field name on purpose: a hot motor is only actionable if you know which one."
+motors.rr.current_a,vocabulary,,A,True,current,instantaneous,universal,0,"Motor current, rr position."
+motors.rr.speed_rpm,vocabulary,,rpm,True,rotational,instantaneous,universal,0,"Motor speed, rr position."
+motors.rr.temperature,vocabulary,,C,True,temperature,instantaneous,universal,0,"Motor temperature, rr position. The position is part of the field name on purpose: a hot motor is only actionable if you know which one."
+motors.steer.current_a,vocabulary,,A,True,current,instantaneous,universal,0,"Motor current, steer position."
+motors.steer.speed_rpm,vocabulary,,rpm,True,rotational,instantaneous,universal,0,"Motor speed, steer position."
+motors.steer.temperature,vocabulary,,C,True,temperature,instantaneous,universal,0,"Motor temperature, steer position. The position is part of the field name on purpose: a hot motor is only actionable if you know which one."
+nitrate_mg_l,vocabulary,,mg/L,True,concentration,instantaneous,,0,
+nitrite_mg_l,vocabulary,,mg/L,True,concentration,instantaneous,,0,
+non_revenue_water_pct,vocabulary,,%,True,percent,instantaneous,,0,
+nozzle_diameter_mm,vocabulary,float,mm,False,length,instantaneous,additive,0,
+oil_temperature,vocabulary,float,C,False,temperature,instantaneous,universal,0,
+orp_mv,vocabulary,,mV,False,voltage,instantaneous,,0,
+orthophosphate_mg_l,vocabulary,,mg/L,True,concentration,instantaneous,,0,
+overcurrent_trip_active,vocabulary,enum,,False,,instantaneous,energy,0,Overcurrent protection has tripped or is asserted.
+parking_brake_active,vocabulary,bool,,True,,instantaneous,fleet,0,Parking brake applied. SPN 70.
+permit_exceedance,vocabulary,,,False,,instantaneous,,0,
+permit_limit_ammonia_mg_l,vocabulary,,mg/L,True,concentration,instantaneous,,0,
+permit_limit_bod_mg_l,vocabulary,,mg/L,True,concentration,instantaneous,,0,
+permit_limit_ph_high,vocabulary,,,False,,instantaneous,,0,
+permit_limit_ph_low,vocabulary,,,False,,instantaneous,,0,
+permit_limit_phosphorus_mg_l,vocabulary,,mg/L,True,concentration,instantaneous,,0,
+permit_limit_tss_mg_l,vocabulary,,mg/L,True,concentration,instantaneous,,0,
+phosphorus_mg_l,vocabulary,,mg/L,True,concentration,instantaneous,,0,
+pinda_probe_temperature_c,vocabulary,float,C,False,temperature,instantaneous,additive,0,
+platform_load_kg,vocabulary,float,kg,True,mass,instantaneous,fleet,0,Work platform load.
+polymer_dose_mg_l,vocabulary,,mg/L,True,concentration,instantaneous,,0,
+pressure_kpa,vocabulary,,kPa,True,pressure,instantaneous,universal,0,Process pressure.
+print_progress_pct,vocabulary,float,%,False,percent,instantaneous,additive,0,
+print_speed_mm_s,vocabulary,float,mm/s,False,linear_speed,instantaneous,additive,0,
+pto_active,vocabulary,bool,,True,,instantaneous,fleet,0,Power take-off engaged. SPN 976.
+pto_speed_rpm,vocabulary,float,rpm,True,rotational,instantaneous,fleet,0,PTO output speed.
+pump_current_a,vocabulary,,A,True,current,instantaneous,,0,
+pump_runtime_hours,vocabulary,,h,True,time,cumulative,,0,
+pump_speed_pct,vocabulary,,%,True,percent,instantaneous,,0,
+pump_starts,vocabulary,,,False,,instantaneous,,0,
+pump_status,vocabulary,,,False,,instantaneous,,0,
+pv_string_current_a,vocabulary,,A,True,current,instantaneous,energy,0,DC current of one PV string (combiner input).
+pv_string_voltage_v,vocabulary,,V,True,voltage,instantaneous,energy,0,"DC voltage of one PV string (combiner input), not the inverter DC bus."
+ras_flow_m3_h,vocabulary,,m3/h,False,flow,instantaneous,,0,
+reservoir_level_m,vocabulary,,m,False,length,instantaneous,,0,
+robot.controller.temperature,vocabulary,,C,True,temperature,instantaneous,robotics,0,Robot controller cabinet temperature.
+robot.controller.uptime_s,vocabulary,,s,True,time,instantaneous,robotics,0,Controller uptime.
+robot.joint.0.current,vocabulary,,A,True,current,instantaneous,robotics,0,Joint 0 motor current.
+robot.joint.0.drive_temperature,vocabulary,,C,True,temperature,instantaneous,robotics,0,"Joint 0 servo drive (amplifier) temperature. Distinct from the motor winding temperature -- different component, different limits."
+robot.joint.0.position,vocabulary,,deg,True,angle,instantaneous,robotics,0,Joint 0 angular position. Degrees; radians on the wire are converted.
+robot.joint.0.temperature,vocabulary,,C,True,temperature,instantaneous,robotics,0,Joint 0 motor winding temperature.
+robot.joint.0.torque,vocabulary,,Nm,True,torque,instantaneous,robotics,0,Joint 0 torque.
+robot.joint.0.velocity,vocabulary,,rad/s,True,,instantaneous,robotics,0,Joint 0 angular velocity.
+robot.joint.1.current,vocabulary,,A,True,current,instantaneous,robotics,0,Joint 1 motor current.
+robot.joint.1.drive_temperature,vocabulary,,C,True,temperature,instantaneous,robotics,0,"Joint 1 servo drive (amplifier) temperature. Distinct from the motor winding temperature -- different component, different limits."
+robot.joint.1.position,vocabulary,,deg,True,angle,instantaneous,robotics,0,Joint 1 angular position. Degrees; radians on the wire are converted.
+robot.joint.1.temperature,vocabulary,,C,True,temperature,instantaneous,robotics,0,Joint 1 motor winding temperature.
+robot.joint.1.torque,vocabulary,,Nm,True,torque,instantaneous,robotics,0,Joint 1 torque.
+robot.joint.1.velocity,vocabulary,,rad/s,True,,instantaneous,robotics,0,Joint 1 angular velocity.
+robot.joint.2.current,vocabulary,,A,True,current,instantaneous,robotics,0,Joint 2 motor current.
+robot.joint.2.drive_temperature,vocabulary,,C,True,temperature,instantaneous,robotics,0,"Joint 2 servo drive (amplifier) temperature. Distinct from the motor winding temperature -- different component, different limits."
+robot.joint.2.position,vocabulary,,deg,True,angle,instantaneous,robotics,0,Joint 2 angular position. Degrees; radians on the wire are converted.
+robot.joint.2.temperature,vocabulary,,C,True,temperature,instantaneous,robotics,0,Joint 2 motor winding temperature.
+robot.joint.2.torque,vocabulary,,Nm,True,torque,instantaneous,robotics,0,Joint 2 torque.
+robot.joint.2.velocity,vocabulary,,rad/s,True,,instantaneous,robotics,0,Joint 2 angular velocity.
+robot.joint.3.current,vocabulary,,A,True,current,instantaneous,robotics,0,Joint 3 motor current.
+robot.joint.3.drive_temperature,vocabulary,,C,True,temperature,instantaneous,robotics,0,"Joint 3 servo drive (amplifier) temperature. Distinct from the motor winding temperature -- different component, different limits."
+robot.joint.3.position,vocabulary,,deg,True,angle,instantaneous,robotics,0,Joint 3 angular position. Degrees; radians on the wire are converted.
+robot.joint.3.temperature,vocabulary,,C,True,temperature,instantaneous,robotics,0,Joint 3 motor winding temperature.
+robot.joint.3.torque,vocabulary,,Nm,True,torque,instantaneous,robotics,0,Joint 3 torque.
+robot.joint.3.velocity,vocabulary,,rad/s,True,,instantaneous,robotics,0,Joint 3 angular velocity.
+robot.joint.4.current,vocabulary,,A,True,current,instantaneous,robotics,0,Joint 4 motor current.
+robot.joint.4.drive_temperature,vocabulary,,C,True,temperature,instantaneous,robotics,0,"Joint 4 servo drive (amplifier) temperature. Distinct from the motor winding temperature -- different component, different limits."
+robot.joint.4.position,vocabulary,,deg,True,angle,instantaneous,robotics,0,Joint 4 angular position. Degrees; radians on the wire are converted.
+robot.joint.4.temperature,vocabulary,,C,True,temperature,instantaneous,robotics,0,Joint 4 motor winding temperature.
+robot.joint.4.torque,vocabulary,,Nm,True,torque,instantaneous,robotics,0,Joint 4 torque.
+robot.joint.4.velocity,vocabulary,,rad/s,True,,instantaneous,robotics,0,Joint 4 angular velocity.
+robot.joint.5.current,vocabulary,,A,True,current,instantaneous,robotics,0,Joint 5 motor current.
+robot.joint.5.drive_temperature,vocabulary,,C,True,temperature,instantaneous,robotics,0,"Joint 5 servo drive (amplifier) temperature. Distinct from the motor winding temperature -- different component, different limits."
+robot.joint.5.position,vocabulary,,deg,True,angle,instantaneous,robotics,0,Joint 5 angular position. Degrees; radians on the wire are converted.
+robot.joint.5.temperature,vocabulary,,C,True,temperature,instantaneous,robotics,0,Joint 5 motor winding temperature.
+robot.joint.5.torque,vocabulary,,Nm,True,torque,instantaneous,robotics,0,Joint 5 torque.
+robot.joint.5.velocity,vocabulary,,rad/s,True,,instantaneous,robotics,0,Joint 5 angular velocity.
+robot.motor_on,vocabulary,bool,,True,,instantaneous,robotics,0,Drive power enabled.
+robot.operating_mode,vocabulary,string,,True,,instantaneous,robotics,0,"Controller operating mode (KUKA AUT/T1/T2, ABB AUTO/MANUAL)."
+robot.safety.gate_state,vocabulary,string,,True,,instantaneous,robotics,0,Safety gate / light curtain state.
+robot.tcp.force_x,vocabulary,,N,True,force,instantaneous,robotics,0,Tool centre point force along X.
+robot.tcp.force_y,vocabulary,,N,True,force,instantaneous,robotics,0,Tool centre point force along Y.
+robot.tcp.force_z,vocabulary,,N,True,force,instantaneous,robotics,0,Tool centre point force along Z.
+robot.tcp.orientation_rx,vocabulary,,deg,True,angle,instantaneous,robotics,0,Tool centre point orientation about X.
+robot.tcp.orientation_ry,vocabulary,,deg,True,angle,instantaneous,robotics,0,Tool centre point orientation about Y.
+robot.tcp.orientation_rz,vocabulary,,deg,True,angle,instantaneous,robotics,0,Tool centre point orientation about Z.
+robot.tcp.position_x,vocabulary,,mm,True,length,instantaneous,robotics,0,Tool centre point X position.
+robot.tcp.position_y,vocabulary,,mm,True,length,instantaneous,robotics,0,Tool centre point Y position.
+robot.tcp.position_z,vocabulary,,mm,True,length,instantaneous,robotics,0,Tool centre point Z position.
+service_brake_active,vocabulary,bool,,True,,instantaneous,fleet,0,Service brake applied. SPN 597.
+service_pressure_kpa,vocabulary,,kPa,False,pressure,instantaneous,,0,
+sludge_age_days,vocabulary,,days,False,time,instantaneous,,0,
+sludge_blanket_level_m,vocabulary,,m,False,length,instantaneous,,0,
+spindle_position_commanded,vocabulary,,,False,,setpoint,,0,"Commanded (setpoint) spindle position, as distinct from the measured spindle_position."
+suction_pressure_kpa,vocabulary,,kPa,True,pressure,instantaneous,universal,0,Pump suction pressure.
+surge_protection_state,vocabulary,enum,,False,,instantaneous,energy,0,Surge protective device (SPD/TVSS) health.
+svi_ml_g,vocabulary,,mL/g,True,sludge_volume_index,instantaneous,,0,
+swing_angle_deg,vocabulary,float,deg,True,angle,instantaneous,fleet,0,Swing / slew angle.
+system_pressure_kpa,vocabulary,,kPa,False,pressure,instantaneous,,0,
+tank_level_m,vocabulary,,m,False,length,instantaneous,,0,
+tank_level_pct,vocabulary,,%,True,level,instantaneous,universal,0,"Tank / vessel level, percent of capacity."
+tds_mg_l,vocabulary,,mg/L,True,concentration,instantaneous,,0,
+thermal_trip_active,vocabulary,enum,,False,,instantaneous,energy,0,Thermal overload / over-temperature trip asserted.
+tool_length_offset_mm,vocabulary,,mm,True,length,instantaneous,cnc,0,"Tool length offset register value (geometry plus wear, as the control reports it)."
+total_chlorine_mg_l,vocabulary,,mg/L,True,concentration,cumulative,,0,
+total_flow_m3,vocabulary,,m3,True,volume,cumulative,,0,
+total_fuel_used_l,vocabulary,float,L,True,volume,instantaneous,fleet,0,Total fuel consumed. SPN 250.
+total_phosphorus_mg_l,vocabulary,,mg/L,True,concentration,cumulative,,0,
+track_tension_kpa,vocabulary,float,kPa,True,pressure,instantaneous,fleet,0,Undercarriage track tension.
+transmission_gear,vocabulary,int,,True,,instantaneous,fleet,0,Current gear. SPN 523.
+transmission_oil_pressure_kpa,vocabulary,float,kPa,True,pressure,instantaneous,fleet,0,Transmission oil pressure.
+transmission_temp_c,vocabulary,float,C,True,temperature,instantaneous,fleet,0,Transmission oil temperature. SPN 177.
+tss_mg_l,vocabulary,,mg/L,True,concentration,instantaneous,,0,
+turbidity_ntu,vocabulary,,NTU,True,turbidity,instantaneous,,0,
+turbo_boost_pressure_kpa,vocabulary,float,kPa,True,pressure,instantaneous,fleet,0,Turbocharger boost pressure. SPN 102.
+undercarriage_wear_pct,vocabulary,float,%,True,percent,instantaneous,fleet,0,Undercarriage wear.
+ups_load_pct,vocabulary,,%,True,percent,instantaneous,data_center,0,UPS output load as a percentage of its rated capacity.
+uv254_abs_cm,vocabulary,,1/cm,True,absorbance,instantaneous,,0,
+uv_dosage_mj_cm2,vocabulary,,mJ/cm2,True,uv_dose,instantaneous,,0,
+uv_intensity_mw_cm2,vocabulary,,mW/cm2,True,uv_intensity,instantaneous,,0,
+uv_transmittance_pct,vocabulary,,%,True,percent,instantaneous,,0,
+valve_position_pct,vocabulary,,%,True,ratio,instantaneous,universal,0,"Valve open position, percent."
+vehicle_speed_km_h,vocabulary,float,kph,True,vehicle_speed,instantaneous,fleet,0,Wheel-based vehicle speed. SPN 84.
+vfd_output_frequency_hz,vocabulary,,Hz,True,frequency,instantaneous,universal,0,Variable-frequency-drive output frequency.
+vfd_output_pct,vocabulary,,%,True,ratio,instantaneous,universal,0,"Variable-frequency-drive output, percent of rated."
+was_flow_m3_h,vocabulary,,m3/h,False,flow,instantaneous,,0,
+water_age_hours,vocabulary,,h,True,time,cumulative,,0,
+water_temperature_c,vocabulary,,C,True,temperature,instantaneous,,0,
+well_level_m,vocabulary,,m,False,length,instantaneous,,0,
+wet_well_level_m,vocabulary,,m,False,length,instantaneous,,0,
+winding_temperature,vocabulary,float,C,False,temperature,instantaneous,universal,0,
+zone_temperature_c,vocabulary,,C,True,temperature,instantaneous,universal,0,Process/oven zone temperature.

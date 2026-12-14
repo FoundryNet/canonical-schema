@@ -1,0 +1,19 @@
+{
+  "id": "fanuc_cnc_macro",
+  "standard": "fanuc_cnc_macro",
+  "vertical": "cnc",
+  "oems": [
+    "fanuc"
+  ],
+  "mapping_count": 7,
+  "mappings": {
+    "#3901": "part_count",
+    "#4109": "feed_rate_mm_min",
+    "#4119": "spindle_speed_commanded",
+    "#4120": "tool_id",
+    "#5021": "axes.x_position_actual",
+    "#5022": "axes.y_position_actual",
+    "#5023": "axes.z_position_actual"
+  },
+  "units": {}
+}

@@ -1,0 +1,24 @@
+{
+  "id": "fanuc_focas",
+  "standard": "fanuc_focas",
+  "vertical": "cnc",
+  "oems": [
+    "fanuc"
+  ],
+  "mapping_count": 3,
+  "mappings": {
+    "absX": "axes.x_position_actual",
+    "absY": "axes.y_position_actual",
+    "absZ": "axes.z_position_actual"
+  },
+  "units": {
+    "absX": "um",
+    "absY": "um",
+    "absZ": "um"
+  },
+  "units_integer_only": [
+    "absX",
+    "absY",
+    "absZ"
+  ]
+}

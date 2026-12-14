@@ -1,0 +1,39 @@
+{
+  "id": "pharma_process",
+  "standard": "pharma_process",
+  "vertical": "pharma",
+  "oems": [
+    "pharma",
+    "pharmaceutical"
+  ],
+  "mapping_count": 26,
+  "mappings": {
+    "agitator_speed": "agitator_speed_rpm",
+    "agitator_torque": "agitator_torque_nm",
+    "batch_volume": "batch_volume_liters",
+    "chamber_press": "sterilizer_pressure_bar",
+    "chamber_pressure": "chamber_pressure_mbar",
+    "chamber_temp": "sterilizer_temperature_c",
+    "cip_conductivity": "cip_conductivity_ms_cm",
+    "cip_flow_rate": "cip_flow_lpm",
+    "cip_pressure": "cip_pressure_bar",
+    "cip_temperature": "cip_temperature_c",
+    "co2_concentration": "co2_concentration_pct",
+    "compression_force": "compression_force_kn",
+    "condenser_temperature": "condenser_temperature_c",
+    "cycle_time": "sterilization_cycle_time_min",
+    "dissolved_oxygen": "dissolved_oxygen_pct",
+    "ejection_force": "ejection_force_kn",
+    "jacket_flow": "jacket_flow_lpm",
+    "jacket_temperature": "jacket_temperature_c",
+    "ph_value": "ph",
+    "product_temperature": "product_temperature_c",
+    "shelf_temperature": "shelf_temperature_c",
+    "tablet_hardness": "tablet_hardness_kp",
+    "tablet_weight": "tablet_weight_mg",
+    "turret_speed": "turret_speed_rpm",
+    "vessel_pressure": "vessel_pressure_bar",
+    "vessel_temperature": "vessel_temperature_c"
+  },
+  "units": {}
+}

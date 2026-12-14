@@ -1,0 +1,66 @@
+{
+  "id": "sunspec_storage",
+  "standard": "sunspec_storage",
+  "vertical": "energy",
+  "oems": [
+    "sunspec_124",
+    "sunspec_802",
+    "bess_sunspec",
+    "bess"
+  ],
+  "source": "SunSpec Alliance model definitions (github.com/sunspec/models, Apache-2.0), machine-read. Point names, data types and units are normative and were not hand-transcribed.",
+  "mapping_count": 21,
+  "mappings": {
+    "a": "dc_current_a",
+    "ac_current": "line_current_a",
+    "ac_power": "active_power_kw",
+    "ac_w": "active_power_kw",
+    "accurrent": "line_current_a",
+    "acpower": "active_power_kw",
+    "chargestate": "battery_soc_pct",
+    "chastate": "battery_soc_pct",
+    "i_ac": "line_current_a",
+    "inbatv": "battery_voltage",
+    "ncyc": "charge_cycles",
+    "outputpower": "active_power_kw",
+    "p_ac": "active_power_kw",
+    "power": "active_power_kw",
+    "soc": "battery_soc_pct",
+    "soh": "battery_soh_pct",
+    "stateofcharge": "battery_soc_pct",
+    "stateofhealth": "battery_soh_pct",
+    "v": "battery_voltage",
+    "w": "active_power_kw",
+    "whrtg": "battery_capacity_kwh"
+  },
+  "units": {
+    "a": "A",
+    "ac_current": "A",
+    "ac_power": "W",
+    "ac_w": "W",
+    "accurrent": "A",
+    "acpower": "W",
+    "chargestate": "%",
+    "chastate": "%",
+    "i_ac": "A",
+    "inbatv": "V",
+    "outputpower": "W",
+    "p_ac": "W",
+    "power": "W",
+    "soc": "%",
+    "soh": "%",
+    "stateofcharge": "%",
+    "stateofhealth": "%",
+    "v": "V",
+    "w": "W",
+    "whrtg": "Wh"
+  },
+  "provenance": {
+    "notes": "Model 124 is a control model: 18 of its 26 points are setpoints and ramp rates, and it yields exactly two readings (ChaState, InBatV). State of health, cycle count, cell voltages and pack power all come from model 802. A BESS integration built on 124 alone cannot report SoH at all.",
+    "sunspec_models": [
+      124,
+      802
+    ],
+    "tier": "standard"
+  }
+}

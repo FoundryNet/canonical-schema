@@ -1,0 +1,26 @@
+{
+  "id": "vibration_common",
+  "standard": "vibration_common",
+  "vertical": "condition_monitoring",
+  "oems": [
+    "*"
+  ],
+  "mapping_count": 12,
+  "mappings": {
+    "bearing_temp": "bearing_temperature",
+    "bearing_vibration": "vibration_rms",
+    "overall_vibration": "vibration_rms",
+    "vib_level": "vibration_rms",
+    "vib_rms": "vibration_rms",
+    "vib_velocity": "vibration_rms",
+    "vibration": "vibration_rms",
+    "vibration_level": "vibration_rms",
+    "vibration_mm_s": "vibration_rms",
+    "vibration_overall": "vibration_rms",
+    "vibration_velocity": "vibration_rms",
+    "vvb001_vrms": "vibration_rms"
+  },
+  "units": {
+    "vvb001_vrms": "mm/s"
+  }
+}

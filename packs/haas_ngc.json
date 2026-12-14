@@ -1,0 +1,23 @@
+{
+  "id": "haas_ngc",
+  "standard": "haas_ngc",
+  "vertical": "cnc",
+  "oems": [
+    "haas"
+  ],
+  "mapping_count": 8,
+  "mappings": {
+    "#1098": "spindle_load_pct",
+    "#3027": "spindle_speed_rpm",
+    "#3901": "part_count",
+    "#4109": "feed_rate_mm_min",
+    "PathFeedrate": "cnc.path.feedrate",
+    "macro_variable_3027": "spindle_speed_rpm",
+    "path_feedrate": "cnc.path.feedrate",
+    "spd_rpm": "spindle_speed_rpm"
+  },
+  "units": {
+    "PathFeedrate": "mm/s",
+    "path_feedrate": "mm/s"
+  }
+}

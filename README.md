@@ -3,13 +3,19 @@
 An open vocabulary for normalizing industrial equipment telemetry across
 manufacturers, protocols, and platforms.
 
-**694 canonical fields. 16,908 vendor tag mappings. 18 OEM families. MIT licensed.**
+**1,043 canonical fields. 16,908 vendor tag mappings. 55 packs. MIT licensed.**
 
-> **v2.0.0 publishes the full vocabulary.** 366 of these fields are
-> corpus-attributed: real vendor tags were observed mapping onto them, and all
-> 16,908 mappings belong to those 366. The other 328 are names the kernel can
-> emit but that have no vendor tags yet. Every field says which it is in its
-> `provenance` column, so nothing here implies evidence it does not have.
+Version 3.0.0, updated 2026-12-14.
+
+> **v3.0.0 grows the vocabulary to 1,043 fields and publishes the packs.**
+> 366 of these fields are corpus-attributed: real vendor tags were observed
+> mapping onto them, and all 16,908 corpus mappings belong to those 366. The
+> other 677 are declared names with no corpus vendor tags yet. Every field says
+> which it is in its `provenance` column, so nothing here implies evidence it
+> does not have. The new [`packs/`](packs/README.md) directory holds 55 packs:
+> 2,541 tag mappings from published standards (SunSpec, Project Haystack, SAE
+> J1939), vendor register maps and common tag conventions onto these fields.
+> See [What changed in v3.0.0](#what-changed-in-v300).
 
 ## The problem
 
@@ -28,31 +34,32 @@ vendor-specific tags get translated into.
 
 | Vertical | Fields | Covers |
 |---|---:|---|
-| `cnc` | 82 | CNC machine tools |
-| `robotics` | 53 | Robotics |
-| `additive` | 6 | Additive manufacturing |
+| `universal` | 199 | Universal (cross-vertical) |
+| `robotics` | 103 | Robotics |
+| `cnc` | 83 | CNC machine tools |
 | `vehicle` | 64 | Vehicles and off-highway |
-| `amr` | 10 | Autonomous mobile robots |
-| `universal` | 151 | Universal (cross-vertical) |
+| `energy` | 49 | Solar, storage, metering, electrical safety |
+| `fleet` | 44 | Heavy vehicle and off-highway fleets (J1939) |
+| `geothermal` | 31 | Geothermal plants |
+| `amr` | 29 | Autonomous mobile robots |
+| `additive` | 26 | Additive manufacturing |
+| `logistics` | 13 | Material handling and intralogistics |
+| `data_center` | 7 | Data center infrastructure |
+| `water` | 4 | Water and wastewater |
 
-Every field has a name and a vertical. Where the source data supports it, a
-field also has a type, a unit, and an example value. Each field lists the real
+The other 391 fields have no single vertical assigned. Many of them belong to
+process, HVAC, cold-chain, pump and power-generation equipment, and the packs
+that target them say which (see `source_packs` on each field).
+
+Every field has a name. Where the source data supports it, a field also has a
+vertical, a type, a unit, and an example value. Each corpus field lists the real
 vendor tags observed to map onto it, and which OEM families those tags came from.
 
-As of v1.1.0 a field also carries a **unit contract** and a **physics range**.
-The field name tells you what the value means; the contract tells you what unit
-it is in and which source units may be converted into it. 391 fields carry a
-unit contract, 225 carry physics bounds.
-
-**v2.1.0 fixes the three-phase AC contracts.** v2.0.0 shipped three fields with
-no contract at all, because the generator read the three-phase suffix as a unit:
-`_a` as Amps and `_c` as Celsius, when they mean phase A and phase C. That typed
-`ac_voltage_phase_a` as a current and both phase-C fields as temperatures
-accepting Fahrenheit. The upstream generator now refuses to read a
-`phase_<letter>` suffix as a unit, and all six `ac_*_phase_*` fields declare
-their unit explicitly: **V** and **A**, bounded from 0, with 50 kV on the
-voltages so medium-voltage assets (4160 V, 13.8 kV) are no longer rejected
-against a temperature ceiling. Nothing is withheld in this release.
+A field also carries a **unit contract** and, where one is defensible, a
+**physics range**. The field name tells you what the value means; the contract
+tells you what unit it is in and which source units may be converted into it.
+712 fields declare a unit, 520 list accepted input units, and 620 carry physics
+bounds.
 
 ```json
 {
@@ -119,10 +126,13 @@ target — without it, `operating_hours: 14203` (lifetime) and
 
 ```
 schema/
-  fields.json              all 694 canonical fields, full metadata
+  fields.json              all 1,043 canonical fields, full metadata
   fields.csv               same data, one row per field
   oem-mappings/            {raw_tag: canonical_field} per OEM family
   verticals/               field lists per machine class
+packs/
+  README.md                all 55 packs: standard, vertical, mapping count
+  <pack>.json              one pack: {raw_tag: canonical_field} plus wire units
 docs/
   FIELD_REFERENCE.md       every field, documented
   INTEGRATION_GUIDE.md     how to use this in your project
@@ -146,6 +156,20 @@ by_name = {f["field"]: f for f in schema["fields"]}
 # Reverse index: any known vendor tag to its canonical field
 lookup = {tag: f["field"] for f in schema["fields"] for tag in f["mapped_from"]}
 print(lookup.get("S1_ActualVelocity"))   # spindle_speed_rpm
+```
+
+Packs are plain JSON too. A pack's `units` gives the unit a value arrives in, so
+it can be converted into the field's declared `unit`:
+
+```python
+PACK = ("https://raw.githubusercontent.com/FoundryNet/canonical-schema"
+        "/main/packs/sunspec_inverter.json")
+pack = json.load(urllib.request.urlopen(PACK))
+mappings = {k.lower(): v for k, v in pack["mappings"].items()}   # match tags case-insensitively
+units = {k.lower(): v for k, v in pack["units"].items()}
+tag = "W".lower()
+field = mappings.get(tag)                    # inverter_output_kw
+print(field, units.get(tag), "->", by_name[field]["unit"])   # W -> kW
 ```
 
 See [docs/INTEGRATION_GUIDE.md](docs/INTEGRATION_GUIDE.md) for adapter patterns,
@@ -185,27 +209,57 @@ one question, "what canonical field does this tag mean?", so its descriptive
 metadata is uneven. The files record which values were measured and which were
 inferred, rather than presenting a uniform guess:
 
-- **Provenance.** 366 fields are `corpus`, 328 are `vocabulary`. Filter on the
+- **Provenance.** 366 fields are `corpus`, 677 are `vocabulary`. Filter on the
   `provenance` column before you use mapping counts for anything: every one of
-  the 16,908 mappings sits on a `corpus` field, and every `vocabulary` field
-  has a `mapping_count` of 0.
-- **Types.** 174 of 694 fields have a type, and 172 of those are on `corpus`
-  fields. The `vocabulary` tier is almost entirely untyped: it came from
-  deterministic packs that declare a unit, not a type.
-- **Units.** 386 of 694 fields carry a unit. `declared` means a vertical pack
-  states it. `derived` means the field-name suffix implies it. A missing unit
-  means unknown, not dimensionless.
-- **Descriptions.** These are generated from the field name and unit. They are
-  editorial rather than extracted, and they are the easiest thing to improve.
+  the 16,908 corpus mappings sits on a `corpus` field, and every `vocabulary`
+  field has a `mapping_count` of 0. 557 vocabulary fields are the target of at
+  least one pack (`emitted_by: pack`); 120 are declared with no pack yet
+  (`emitted_by: registry`).
+- **Types.** 315 of 1,043 fields have a type, 175 of them on `corpus` fields.
+  Most of the `vocabulary` tier is untyped: it came from packs that declare a
+  unit, not a type.
+- **Units.** 712 of 1,043 fields carry a unit. On corpus fields, `declared`
+  means the field registry or a vertical pack states it, and `derived` means the
+  field-name suffix implies it. A missing unit means unknown, not dimensionless.
+- **Descriptions.** 625 fields have one. Most are generated from the field name
+  and unit; they are editorial rather than extracted, and they are the easiest
+  thing to improve.
 - **Process manufacturing.** `schema/verticals/process.json` lists
   74 process fields for pharma, food and beverage, and chemical
-  equipment. None of them have vendor tag mappings yet. As of v2.0.0 they are
-  counted in the 694 and marked `provenance: vocabulary`, rather than being
-  left out entirely as they were in the 366.
+  equipment. None of them have corpus vendor tags yet; they are counted in the
+  1,043 and marked `provenance: vocabulary`.
 
-Every field carries `type_source` and `unit_source` so you can filter down to
-only what was measured. Closing these gaps is what
+Every corpus field carries `type_source` and `unit_source` so you can filter down
+to only what was measured. Closing these gaps is what
 [CONTRIBUTING.md](docs/CONTRIBUTING.md) is for.
+
+## What changed in v3.0.0
+
+- **350 new fields** (694 to 1,043), all `provenance: vocabulary`: energy and
+  electrical safety, geothermal, fleet and J1939, robotics joints and TCP, AMR,
+  logistics, data center and water.
+- **One field renamed.** `cip_conductivity_ms` is now `cip_conductivity_ms_cm`.
+  The old name ended in `_ms` and read as milliseconds. It is listed under
+  `removed_fields` in `fields.json`.
+- **37 unit changes on existing fields**, taken from the field registry. Most fill a
+  unit that was missing (29, for example `robot.joint.position` is now `deg`) or
+  normalize `degC` to `C` (4). Four correct a wrong unit:
+  `sensor_readings.cycle_time` (`h` to `s`), `sensor_readings.tcp_speed`
+  (`mm/min` to `mm/s`), `location_altitude` (`mm` to `m`) and
+  `joint_velocity_0_rad_s` (`s` to `rad/s`). Re-check any conversion you built
+  on the old values.
+- **Physics bounds on 620 fields**, up from 225.
+- **State fields no longer map integers.** `value_mappings` on fields such as
+  `execution_state` and `robot.mode` dropped the `0`/`1`/`2`/`3` keys. No
+  vendor documents that encoding, and the same integer means different states on
+  different controllers. Word tokens (`ACTIVE`, `STOPPED`, ...) still map.
+- **New per-field keys:** `valid_range`, `isa95_category`, `source_packs`,
+  `unit_note` and `value_mappings_note`.
+- **`emitted_by`** on vocabulary fields is now `pack` or `registry`.
+- **Packs.** [`packs/`](packs/README.md) holds 55 packs and 2,541 tag mappings.
+- **Vertical lists.** `schema/verticals/` gains `energy`, `fleet`, `geothermal`,
+  `logistics`, `data_center` and `water`, and the existing lists now include
+  vocabulary fields as well as corpus fields.
 
 ## The kernel
 

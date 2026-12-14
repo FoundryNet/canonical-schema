@@ -1,0 +1,28 @@
+{
+  "id": "integrator_site_energy",
+  "standard": "integrator_site_energy",
+  "vertical": "energy",
+  "oems": [
+    "*"
+  ],
+  "source": "Integrator tag-naming conventions (Ignition/SCADA), observed",
+  "mapping_count": 8,
+  "mappings": {
+    "ghi_irradiance": "solar_irradiance_w_m2",
+    "ghi_wm2": "solar_irradiance_w_m2",
+    "grid_freq": "grid_frequency_hz",
+    "grid_freq_hz": "grid_frequency_hz",
+    "grid_frequency": "grid_frequency_hz",
+    "grid_frequency_hz": "grid_frequency_hz",
+    "irradiance_ghi": "solar_irradiance_w_m2",
+    "irradiance_ghi_wm2": "solar_irradiance_w_m2"
+  },
+  "units": {
+    "ghi_irradiance": "W/m2",
+    "ghi_wm2": "W/m2",
+    "grid_freq": "Hz",
+    "grid_frequency": "Hz",
+    "irradiance_ghi": "W/m2",
+    "irradiance_ghi_wm2": "W/m2"
+  }
+}

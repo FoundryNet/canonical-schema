@@ -1,0 +1,38 @@
+{
+  "id": "dc_vendor",
+  "standard": "dc_vendor",
+  "vertical": "data_center",
+  "oems": [
+    "dell",
+    "hpe",
+    "hp",
+    "cisco",
+    "supermicro",
+    "lenovo",
+    "apc",
+    "vertiv",
+    "liebert",
+    "raritan",
+    "servertech",
+    "tripplite",
+    "generic_server",
+    "ipmi",
+    "redfish"
+  ],
+  "mapping_count": 12,
+  "mappings": {
+    "cputemp": "cpu_temperature_c",
+    "fan1": "fan_speed_rpm",
+    "fanspeed": "fan_speed_rpm",
+    "inlettemp": "inlet_temperature_c",
+    "inputvoltage": "psu_input_voltage",
+    "loadpct": "pdu_load_pct",
+    "outletcurrent": "pdu_outlet_current_a",
+    "outlettemp": "exhaust_temp_c",
+    "outputload": "pdu_load_pct",
+    "pwrconsumption": "power_draw_watts",
+    "systemp": "chassis_temperature_c",
+    "watts": "power_draw_watts"
+  },
+  "units": {}
+}

@@ -1,0 +1,34 @@
+{
+  "id": "haystack_chiller",
+  "standard": "haystack_chiller",
+  "vertical": "hvac",
+  "oems": [
+    "*"
+  ],
+  "mapping_count": 22,
+  "mappings": {
+    "chiller_return_temp": "chilled_water_return_temp_c",
+    "chiller_supply_temp": "chilled_water_supply_temp_c",
+    "chillerstatus": "chiller_status",
+    "chwrt": "chilled_water_return_temp_c",
+    "chwst": "chilled_water_supply_temp_c",
+    "cndrt": "condenser_water_return_temp_c",
+    "cndst": "condenser_water_supply_temp_c",
+    "compamps1": "compressor_current_amps_1",
+    "compamps2": "compressor_current_amps_2",
+    "condpressure": "condenser_pressure",
+    "condtemp": "condenser_temp_c",
+    "coolingtons": "cooling_capacity_tons",
+    "enteringwatertemp": "chilled_water_return_temp_c",
+    "evappressure": "evaporator_pressure",
+    "evaptemp": "evaporator_temperature_c",
+    "kwperton": "chiller_efficiency_kw_ton",
+    "leavingwatertemp": "chilled_water_supply_temp_c",
+    "oilpressure": "oil_pressure",
+    "oiltemp": "oil_temperature_c",
+    "percentrla": "percent_rated_load_amps",
+    "subcooling": "subcooling_k",
+    "superheat": "superheat_k"
+  },
+  "units": {}
+}

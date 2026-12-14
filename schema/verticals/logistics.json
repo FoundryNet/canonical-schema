@@ -1,0 +1,20 @@
+{
+  "vertical": "logistics",
+  "description": "Material handling and intralogistics. Conveyors, sortation, storage and retrieval.",
+  "field_count": 13,
+  "fields": [
+    "conveyor.belt_speed",
+    "conveyor.diverter_state",
+    "conveyor.diverter_state_2",
+    "conveyor.jam_detected",
+    "conveyor.package_weight_kg",
+    "conveyor.reject_count",
+    "conveyor.scanner_read_rate_pct",
+    "conveyor.throughput_per_hour",
+    "conveyor.throughput_per_minute",
+    "conveyor.total_throughput",
+    "conveyor.zone_1_occupied",
+    "conveyor.zone_2_occupied",
+    "conveyor.zone_occupied"
+  ]
+}

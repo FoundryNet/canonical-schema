@@ -1,0 +1,21 @@
+{
+  "id": "power_generation",
+  "standard": "power_generation",
+  "vertical": "energy",
+  "oems": [
+    "*"
+  ],
+  "mapping_count": 6,
+  "mappings": {
+    "generator_frequency": "grid_frequency_hz",
+    "generator_output_kw": "active_power_kw",
+    "generator_output_mw": "active_power_kw",
+    "generator_reactive_power": "reactive_power_kvar",
+    "power_factor": "power_factor",
+    "transformer_winding_temp": "winding_temperature"
+  },
+  "units": {
+    "generator_output_kw": "kW",
+    "generator_output_mw": "MW"
+  }
+}

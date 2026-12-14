@@ -1,0 +1,30 @@
+{
+  "id": "j1939_liebherr_mining",
+  "standard": "j1939_liebherr_mining",
+  "vertical": "mining",
+  "oems": [
+    "liebherr",
+    "lieb",
+    "mining"
+  ],
+  "mapping_count": 16,
+  "mappings": {
+    "betriebsstunden": "operating_hours",
+    "bremsöltemperatur": "brake_temperature_c",
+    "fahrgeschwindigkeit": "vehicle_speed_km_h",
+    "gearbox_oil_temp": "transmission_temp_c",
+    "getriebeoeltemp": "transmission_temp_c",
+    "getriebeöltemp": "transmission_temp_c",
+    "hydraulikdruck": "hydraulic_pressure_bar",
+    "kraftstoffverbrauch": "fuel_rate_lph",
+    "kühlmitteltemperatur": "engine_coolant_temp_c",
+    "motor_speed": "engine_speed_rpm",
+    "motordrehzahl": "engine_speed_rpm",
+    "nutzlast_t": "payload_tonnes",
+    "operating_hours": "operating_hours",
+    "payload_t": "payload_tonnes",
+    "reifendruck": "tire_pressure_bar",
+    "travel_speed": "vehicle_speed_km_h"
+  },
+  "units": {}
+}

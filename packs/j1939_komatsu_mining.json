@@ -1,0 +1,27 @@
+{
+  "id": "j1939_komatsu_mining",
+  "standard": "j1939_komatsu_mining",
+  "vertical": "mining",
+  "oems": [
+    "komatsu",
+    "kom",
+    "mining"
+  ],
+  "mapping_count": 13,
+  "mappings": {
+    "bucket_fill_factor": "bucket_fill_pct",
+    "cycle_time_seconds": "cycle_time_seconds",
+    "dig_force": "dig_force_kn",
+    "engine_coolant_temp": "engine_coolant_temp_c",
+    "engine_oil_temp": "oil_temperature_c",
+    "engine_rpm": "engine_speed_rpm",
+    "fuel_rate_lph": "fuel_rate_lph",
+    "hyd_oil_temp": "hydraulic_temp_c",
+    "hydraulic_oil_temp": "hydraulic_temp_c",
+    "hydraulic_pressure_main": "hydraulic_pressure_bar",
+    "runtime_hours": "operating_hours",
+    "swing_motor_pressure": "swing_pressure_bar",
+    "swing_motor_torque": "swing_torque_nm"
+  },
+  "units": {}
+}

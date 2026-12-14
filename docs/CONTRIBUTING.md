@@ -41,12 +41,18 @@ Open an issue with:
   and a unit suffix where there is a unit, such as `_c`, `_pct`, `_rpm`, `_bar`,
   or `_mm_s`.
 - The physical quantity and unit.
-- The vertical: `cnc`, `robotics`, `additive`, `vehicle`, `amr`, `universal`, or
+- The vertical: `cnc`, `robotics`, `additive`, `vehicle`, `amr`, `universal`,
+  `energy`, `fleet`, `geothermal`, `logistics`, `data_center`, `water`, or
   `process`.
-- At least one real vendor tag that maps to it, and the equipment it came from.
+- Its source: a real vendor tag that maps to it and the equipment it came from,
+  or the industry standard, protocol specification or equipment documentation
+  that defines it.
 
-Fields with no real tag behind them will not be added. That rule is why the
-existing 694 can be trusted.
+A field needs a source you can cite. That can be an observed vendor tag, or a
+published standard (SunSpec, Project Haystack, SAE J1939, ISA-95), a protocol
+specification, or equipment documentation. A field with an observed vendor tag
+is marked `provenance: corpus`; a field sourced from documentation alone is
+marked `provenance: vocabulary` until real tags are seen mapping onto it.
 
 ## Correcting a mapping
 

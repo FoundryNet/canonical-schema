@@ -1,0 +1,13 @@
+{
+  "id": "kuka_robot",
+  "standard": "kuka_robot",
+  "vertical": "robotics",
+  "oems": [
+    "kuka"
+  ],
+  "mapping_count": 1,
+  "mappings": {
+    "servo_load_pct": "servo_load_pct"
+  },
+  "units": {}
+}

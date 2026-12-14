@@ -1,0 +1,11 @@
+{
+  "vertical": "water",
+  "description": "Water and wastewater treatment. Sample points, dosing, flow and quality.",
+  "field_count": 4,
+  "fields": [
+    "effluent_ph",
+    "effluent_turbidity_ntu",
+    "influent_ph",
+    "influent_turbidity_ntu"
+  ]
+}
